@@ -4,7 +4,7 @@ import { ArrowUpRight, ArrowRight, MapPin, Menu, X, Scissors, Sparkles, Droplets
 import { Button } from "@/components/ui/button";
 import { salon } from "@/lib/salon";
 import logo from "@/assets/coiffeur-glanz-logo.png.asset.json";
-import hero from "@/assets/glanz-hair-hero.png.asset.json";
+import hero from "@/assets/glanz-bob-hero.png.asset.json";
 import signature from "@/assets/glanz-signature-hair.png.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -98,7 +98,7 @@ function Index() {
       </header>
       <main>
         <section className="glanz-hero">
-          <img src={hero.url} alt="Glänzendes, sanft gewelltes Haar – Coiffeur GLANZ" className="hero-image" fetchPriority="high" />
+          <img src={hero.url} alt={language === "de" ? "Präziser Bob mit natürlichen karamellfarbenen Highlights – Haarinspiration für Coiffeur GLANZ" : "Precision bob with natural caramel highlights – hair inspiration for Coiffeur GLANZ"} className="hero-image" fetchPriority="high" />
           <div className="hero-shade" />
           <div className="page-width relative z-10 w-full py-16 md:py-20">
             <p className="eyebrow mb-6">{t.location}</p>
