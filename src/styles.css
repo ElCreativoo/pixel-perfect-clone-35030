@@ -91,6 +91,8 @@
 .film-toggle:hover { border-color: var(--primary); color: var(--primary); }
 .film-toggle:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 .film-caption { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; color: var(--muted-foreground); font-size: 10px; text-transform: uppercase; }
+.contact-film { margin-top: 56px; }
+.contact-film .film-video { aspect-ratio: 1280 / 540; }
 .contact-band { background: var(--secondary); }
 .reveal { animation: glanz-enter 650ms ease both; }
 @keyframes glanz-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }

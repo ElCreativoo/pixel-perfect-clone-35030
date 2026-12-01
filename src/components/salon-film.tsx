@@ -2,16 +2,29 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import film from "@/assets/glanz-salon-film.mp4.asset.json";
 import poster from "@/assets/glanz-salon-film-poster.jpg.asset.json";
-import { shouldRestartSalonFilm } from "@/lib/salon-film";
+import { SALON_FILM_LOOP_END, shouldRestartSalonFilm } from "@/lib/salon-film";
 
 type SalonFilmProps = {
   title: string;
   caption: string;
   playLabel: string;
   pauseLabel: string;
+  src?: string;
+  posterUrl?: string;
+  loopEnd?: number;
+  durationLabel?: string;
 };
 
-export function SalonFilm({ title, caption, playLabel, pauseLabel }: SalonFilmProps) {
+export function SalonFilm({
+  title,
+  caption,
+  playLabel,
+  pauseLabel,
+  src = film.url,
+  posterUrl = poster.url,
+  loopEnd = SALON_FILM_LOOP_END,
+  durationLabel = "00:27 · LOOP",
+}: SalonFilmProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const userPausedRef = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -65,7 +78,7 @@ export function SalonFilm({ title, caption, playLabel, pauseLabel }: SalonFilmPr
 
   const enforceLoopEnd = () => {
     const video = videoRef.current;
-    if (!video || !shouldRestartSalonFilm(video.currentTime)) return;
+    if (!video || !shouldRestartSalonFilm(video.currentTime, loopEnd)) return;
     video.currentTime = 0;
     if (!userPausedRef.current) void video.play().catch(() => setPlaying(false));
   };
@@ -76,8 +89,8 @@ export function SalonFilm({ title, caption, playLabel, pauseLabel }: SalonFilmPr
         <video
           ref={videoRef}
           className="film-video"
-          src={film.url}
-          poster={poster.url}
+          src={src}
+          poster={posterUrl}
           autoPlay
           muted
           loop
@@ -98,7 +111,7 @@ export function SalonFilm({ title, caption, playLabel, pauseLabel }: SalonFilmPr
       </div>
       <figcaption className="film-caption">
         <span>{caption}</span>
-        <span>00:27 · LOOP</span>
+        <span>{durationLabel}</span>
       </figcaption>
     </figure>
   );

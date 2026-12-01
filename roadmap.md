@@ -5,4 +5,5 @@
 - [x] Verify desktop and mobile navigation and layout.
 - [x] Integrate the uploaded salon film as a compact, automatically playing 27-second loop.
 - [x] Replace the Signature Hair gallery image with the uploaded men's hairstyle collage.
+- [x] Integrate the second uploaded film as an automatically playing 19-second loop in the contact section.
 - [ ] Add booking phone contact — waiting for the salon phone number.

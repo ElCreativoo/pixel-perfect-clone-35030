@@ -7,6 +7,9 @@ import logo from "@/assets/coiffeur-glanz-logo.png.asset.json";
 import hero from "@/assets/glanz-men-hero.png.asset.json";
 import collage from "@/assets/glanz-hairstyle-collage.webp.asset.json";
 import { SalonFilm } from "@/components/salon-film";
+import contactFilm from "@/assets/glanz-contact-film.mp4.asset.json";
+import contactPoster from "@/assets/glanz-contact-film-poster.jpg.asset.json";
+import { CONTACT_FILM_LOOP_END } from "@/lib/salon-film";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -37,7 +40,7 @@ const copy = {
       { title: "Farbe & Beratung", description: "Dezente Grau-Abdeckung, gesunde Haarfarben und auf Ihr Haar abgestimmte Pflege für ein rundum gutes Gefühl.", detail: "Persönlich. Achtsam. Bis ins Detail." },
     ],
     galleryLabel: "SIGNATURE HAIR", galleryTitle: "Die Kunst,", galleryItalic: "den Herrn zu formen.", galleryText: "Inspiration für Ihren nächsten Look. Präzise Übergänge, klare Konturen und die Schönheit gepflegten Haares.", imageLabel: "Schnitt · Bart · Styling", galleryAlt: "Vintage-Collage mit verschiedenen Herrenfrisuren, klassischen Schnitten und gepflegten Bärten", inspiration: "Stil-Inspirationen",
-    contactLabel: "WIR FREUEN UNS AUF SIE", contactTitle: "Ihr nächster", contactItalic: "Glanzmoment.", contactText: "Ein neuer Look beginnt mit einem persönlichen Gespräch. Besuchen Sie uns in St. Moritz – exklusiv für Herren.", address: "UNSER STANDORT", directions: "Route planen", appointment: "TERMINE", appointmentText: "Persönliche Terminanfragen direkt im Salon.", hours: "Öffnungszeiten werden in Kürze ergänzt.", footer: "Haarkunst. Klasse. St. Moritz.", top: "Nach oben",
+    contactLabel: "WIR FREUEN UNS AUF SIE", contactTitle: "Ihr nächster", contactItalic: "Glanzmoment.", contactText: "Ein neuer Look beginnt mit einem persönlichen Gespräch. Besuchen Sie uns in St. Moritz – exklusiv für Herren.", address: "UNSER STANDORT", directions: "Route planen", appointment: "TERMINE", appointmentText: "Persönliche Terminanfragen direkt im Salon.", hours: "Öffnungszeiten werden in Kürze ergänzt.", contactFilmLabel: "GLANZ MOMENTE", contactFilmTitle: "Der letzte Schliff.", contactFilmCaption: "Sitz · Stil · Auftritt", footer: "Haarkunst. Klasse. St. Moritz.", top: "Nach oben",
   },
   en: {
     nav: ["About us", "Services", "Signature Hair", "Contact"], booking: "Appointment enquiry", location: "MEN'S HAIRDRESSER IN THE HEART OF THE ENGADIN",
@@ -55,7 +58,7 @@ const copy = {
       { title: "Colour & Consultation", description: "Subtle grey coverage, healthy colour and care tailored to your hair for a wonderful feeling.", detail: "Personal. Mindful. Every detail." },
     ],
     galleryLabel: "SIGNATURE HAIR", galleryTitle: "The art of", galleryItalic: "shaping the modern man.", galleryText: "Inspiration for your next look. Precise fades, clean contours and the beauty of well-kept hair.", imageLabel: "Cut · Beard · Styling", galleryAlt: "Vintage collage of different men's hairstyles, classic cuts and groomed beards", inspiration: "Style inspiration",
-    contactLabel: "WE LOOK FORWARD TO WELCOMING YOU", contactTitle: "Your next", contactItalic: "moment to shine.", contactText: "A new look starts with a personal conversation. Visit us in St. Moritz – exclusively for men.", address: "OUR LOCATION", directions: "Get directions", appointment: "APPOINTMENTS", appointmentText: "Enquire about an appointment in person at the salon.", hours: "Opening hours will be added shortly.", footer: "Hair artistry. Class. St. Moritz.", top: "Back to top",
+    contactLabel: "WE LOOK FORWARD TO WELCOMING YOU", contactTitle: "Your next", contactItalic: "moment to shine.", contactText: "A new look starts with a personal conversation. Visit us in St. Moritz – exclusively for men.", address: "OUR LOCATION", directions: "Get directions", appointment: "APPOINTMENTS", appointmentText: "Enquire about an appointment in person at the salon.", hours: "Opening hours will be added shortly.", contactFilmLabel: "GLANZ MOMENTS", contactFilmTitle: "The final touch.", contactFilmCaption: "Fit · Style · Presence", footer: "Hair artistry. Class. St. Moritz.", top: "Back to top",
   },
 };
 const links = ["#about", "#services", "#gallery", "#contact"];
@@ -143,9 +146,15 @@ function Index() {
           <figure className="signature-figure"><img src={collage.url} alt={t.galleryAlt} className="signature-image" width="603" height="743" loading="lazy" decoding="async" /><figcaption className="mt-4 flex justify-between gap-4 text-xs text-muted-foreground"><span>{t.imageLabel}</span><span>{t.inspiration}</span></figcaption></figure>
         </section>
         <section id="contact" className="section-space contact-band border-y border-border">
-          <div className="page-width reveal grid gap-12 md:grid-cols-2 md:gap-20">
+          <div className="page-width reveal">
+            <div className="grid gap-12 md:grid-cols-2 md:gap-20">
             <div><p className="eyebrow">{t.contactLabel}</p><h2 className="section-title mt-5">{t.contactTitle}<br /><em>{t.contactItalic}</em></h2><p className="mt-6 max-w-sm text-sm leading-7 text-muted-foreground">{t.contactText}</p></div>
             <div className="md:pt-3"><p className="eyebrow">{t.address}</p><address className="mt-5 font-display text-2xl not-italic">Coiffeur GLANZ<br />{salon.street}<br />{salon.city}, Schweiz</address><Button asChild variant="outline" className="mt-6 h-12 rounded-none border-primary/40 bg-transparent px-6"><a href={salon.mapsUrl} target="_blank" rel="noreferrer"><MapPin />{t.directions}<ArrowUpRight /></a></Button><div className="mt-9 border-t border-border pt-6"><p className="eyebrow">{t.appointment}</p><p className="mt-3 text-sm text-secondary-foreground">{t.appointmentText}</p><p className="mt-2 text-xs text-muted-foreground">{t.hours}</p></div></div>
+            </div>
+            <div className="contact-film">
+              <p className="eyebrow mb-5">{t.contactFilmLabel}</p>
+              <SalonFilm src={contactFilm.url} posterUrl={contactPoster.url} loopEnd={CONTACT_FILM_LOOP_END} durationLabel="00:19 · LOOP" title={t.contactFilmTitle} caption={t.contactFilmCaption} playLabel={t.playFilm} pauseLabel={t.pauseFilm} />
+            </div>
           </div>
         </section>
       </main>
