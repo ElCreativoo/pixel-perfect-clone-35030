@@ -66,7 +66,7 @@
 .nav-link { font-size: 12px; color: var(--secondary-foreground); }
 .nav-link:hover { color: var(--primary); }
 .glanz-hero { position: relative; min-height: 660px; display: flex; align-items: center; overflow: hidden; }
-.hero-image { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: center; }
+.hero-image { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: center 32%; }
 .hero-shade { position: absolute; inset: 0; background: var(--hero-shade); }
 .eyebrow { font-size: 10px; font-weight: 600; text-transform: uppercase; color: var(--primary); line-height: 1.8; }
 .hero-brand { font-family: var(--font-display); font-size: 44px; font-weight: 500; line-height: 1.05; }
@@ -84,9 +84,11 @@
 @media (min-width: 1600px) { .glanz-hero { min-height: 720px; } }
 @media (max-width: 767px) {
   .page-width { width: calc(100% - 40px); }
-  .glanz-hero { min-height: 640px; }
-  .hero-image { object-position: 65% center; }
-  .hero-shade { background: var(--hero-mobile-shade); }
+  .glanz-hero { display: block; min-height: 0; }
+  .hero-image { position: static; inset: auto; width: 100%; height: auto; aspect-ratio: 4 / 5; object-position: 88% center; }
+  .hero-shade { display: none; }
+  .glanz-hero > .page-width { padding-block: 34px 40px; }
+  .hero-caption { position: static; display: block; padding: 0 20px 22px; text-align: right; font-size: 8px; }
   .hero-brand { font-size: 36px; }
   .hero-headline { font-size: 46px; }
   .hero-caption { right: 20px; bottom: 18px; font-size: 8px; }
