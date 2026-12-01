@@ -85,7 +85,7 @@
 @media (max-width: 767px) {
   .page-width { width: calc(100% - 40px); }
   .glanz-hero { display: block; min-height: 0; }
-  .hero-image { position: static; inset: auto; width: 100%; height: auto; aspect-ratio: 4 / 5; object-position: 88% center; }
+  .hero-image { position: static; inset: auto; width: 100%; height: auto; aspect-ratio: 4 / 5; object-position: 55% center; }
   .hero-shade { display: none; }
   .glanz-hero > .page-width { padding-block: 34px 40px; }
   .hero-caption { position: static; display: block; padding: 0 20px 22px; text-align: right; font-size: 8px; }

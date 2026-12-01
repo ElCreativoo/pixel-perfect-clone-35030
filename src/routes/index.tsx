@@ -4,15 +4,15 @@ import { ArrowUpRight, ArrowRight, MapPin, Menu, X, Scissors, Sparkles, Droplets
 import { Button } from "@/components/ui/button";
 import { salon } from "@/lib/salon";
 import logo from "@/assets/coiffeur-glanz-logo.png.asset.json";
-import hero from "@/assets/glanz-bob-hero.png.asset.json";
-import signature from "@/assets/glanz-signature-hair.png.asset.json";
+import hero from "@/assets/glanz-men-hero.png.asset.json";
+import signature from "@/assets/glanz-men-signature.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
-    { title: "Coiffeur GLANZ St. Moritz | Exklusive Haarkunst" },
-    { name: "description", content: "Coiffeur GLANZ in St. Moritz: individuelle Haarkunst, Schnitte, Coloration und Styling. Besuchen Sie uns an der Via dal Bagen 52." },
-    { property: "og:title", content: "Coiffeur GLANZ | Haarkunst in St. Moritz" },
-    { property: "og:description", content: "Schönheit in ihrer schönsten Form. Entdecken Sie Coiffeur GLANZ an der Via dal Bagen 52 in St. Moritz." },
+    { title: "Coiffeur GLANZ St. Moritz | Herrencoiffeur & Haarkunst" },
+    { name: "description", content: "Coiffeur GLANZ in St. Moritz: exklusiver Herrencoiffeur mit präzisen Schnitten, Bartpflege, Farbe und Styling. Besuchen Sie uns an der Via dal Bagen 52." },
+    { property: "og:title", content: "Coiffeur GLANZ | Herrencoiffeur in St. Moritz" },
+    { property: "og:description", content: "Haarkunst exklusiv für Herren: Schnitte, Bart und Farbe in St. Moritz. Coiffeur GLANZ, Via dal Bagen 52." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -21,42 +21,42 @@ export const Route = createFileRoute("/")({
 
 const copy = {
   de: {
-    nav: ["Über uns", "Leistungen", "Signature Hair", "Kontakt"], booking: "Termin anfragen", location: "HAARKUNST IM HERZEN DES ENGADINS",
-    title: "Coiffeur GLANZ", subtitle: "Schönheit in ihrer", italic: "schönsten Form.",
-    intro: "Exklusive Haarkunst, individuelle Beratung und zeitlose Eleganz im Herzen von St. Moritz.", discover: "Leistungen entdecken", scroll: "ENTDECKEN",
-    ribbon: ["Individuelle Beratung", "Zeitlose Eleganz", "Alpine Luxury"],
+    nav: ["Über uns", "Leistungen", "Signature Hair", "Kontakt"], booking: "Termin anfragen", location: "HERRENCOIFFEUR IM HERZEN DES ENGADINS",
+    title: "Coiffeur GLANZ", subtitle: "Der Auftritt in", italic: "seiner besten Form.",
+    intro: "Exklusive Haarkunst für den Herrn: präzise Schnitte, gepflegte Bärte und zeitlose Eleganz im Herzen von St. Moritz.", discover: "Leistungen entdecken", scroll: "ENTDECKEN",
+    ribbon: ["Nur für Herren", "Präzise Schnitte", "Alpine Luxury"],
     aboutLabel: "THE GLANZ EXPERIENCE", aboutTitle: "Ein Moment für Sie.", aboutItalic: "Ein Glanz, der bleibt.",
-    about: "Wir glauben, dass wahre Schönheit persönlich ist. Ein Schnitt, der zu Ihnen passt. Eine Farbe, die Sie zum Strahlen bringt. Und das gute Gefühl, ganz bei sich anzukommen.",
-    aboutMore: "Bei Coiffeur GLANZ stehen Ihre Wünsche im Mittelpunkt. Mit Feingefühl, handwerklicher Sorgfalt und einem Blick für das Besondere widmen wir uns Ihrem individuellen Look – ruhig, persönlich und mit Liebe zum Detail.",
-    servicesLabel: "SCHNITT. FARBE. CHARAKTER.", servicesTitle: "Haarkunst,", servicesItalic: "ganz nach Ihnen.",
+    about: "Wahre Klasse zeigt sich im Detail. Ein Schnitt, der zu Ihnen passt. Ein Bart, der gepflegt ist. Und das gute Gefühl, ganz bei sich anzukommen.",
+    aboutMore: "Bei Coiffeur GLANZ sind Herren in besten Händen. Mit Feingefühl, handwerklicher Sorgfalt und einem Blick für das Besondere widmen wir uns Ihrem individuellen Look – ruhig, persönlich und mit Liebe zum Detail.",
+    servicesLabel: "SCHNITT. BART. CHARAKTER.", servicesTitle: "Haarkunst für", servicesItalic: "den Herrn.",
     services: [
-      { title: "Schnitt & Styling", description: "Klare Formen, natürliche Bewegung und ein Look, der Ihre Persönlichkeit unterstreicht.", detail: "Individuell. Zeitlos. Sie." },
-      { title: "Farbe & Glanz", description: "Von sanften Nuancen bis zu ausdrucksstarken Farbwelten – abgestimmt auf Ihren Stil.", detail: "Lebendige Farbe. Natürlicher Glanz." },
-      { title: "Pflege & Beratung", description: "Aufmerksame Beratung und auf Ihr Haar abgestimmte Pflege für ein rundum gutes Gefühl.", detail: "Persönlich. Achtsam. Bis ins Detail." },
+      { title: "Herrenschnitt", description: "Präzise Schnitte mit klarer Form, natürlicher Bewegung und einem Look, der Ihre Persönlichkeit unterstreicht.", detail: "Individuell. Zeitlos. Sie." },
+      { title: "Bart & Pflege", description: "Vom sauberen Konturschnitt bis zum gepflegten Vollbart – abgestimmt auf Ihren Typ und Ihren Alltag.", detail: "Klare Kanten. Natürlicher Glanz." },
+      { title: "Farbe & Beratung", description: "Dezente Grau-Abdeckung, gesunde Haarfarben und auf Ihr Haar abgestimmte Pflege für ein rundum gutes Gefühl.", detail: "Persönlich. Achtsam. Bis ins Detail." },
     ],
-    galleryLabel: "SIGNATURE HAIR", galleryTitle: "Die Kunst,", galleryItalic: "Sie strahlen zu lassen.", galleryText: "Inspiration für Ihren nächsten Look. Sanfte Bewegung, ausdrucksstarke Nuancen und die Schönheit gesunden Haares.", imageLabel: "Schnitt · Coloration · Styling", inspiration: "Stil-Inspirationen",
-    contactLabel: "WIR FREUEN UNS AUF SIE", contactTitle: "Ihr nächster", contactItalic: "Glanzmoment.", contactText: "Ein neuer Look beginnt mit einem persönlichen Gespräch. Besuchen Sie uns in St. Moritz.", address: "UNSER STANDORT", directions: "Route planen", appointment: "TERMINE", appointmentText: "Persönliche Terminanfragen direkt im Salon.", hours: "Öffnungszeiten werden in Kürze ergänzt.", footer: "Haarkunst. Schönheit. St. Moritz.", top: "Nach oben",
+    galleryLabel: "SIGNATURE HAIR", galleryTitle: "Die Kunst,", galleryItalic: "den Herrn zu formen.", galleryText: "Inspiration für Ihren nächsten Look. Präzise Übergänge, klare Konturen und die Schönheit gepflegten Haares.", imageLabel: "Schnitt · Bart · Styling", inspiration: "Stil-Inspirationen",
+    contactLabel: "WIR FREUEN UNS AUF SIE", contactTitle: "Ihr nächster", contactItalic: "Glanzmoment.", contactText: "Ein neuer Look beginnt mit einem persönlichen Gespräch. Besuchen Sie uns in St. Moritz – exklusiv für Herren.", address: "UNSER STANDORT", directions: "Route planen", appointment: "TERMINE", appointmentText: "Persönliche Terminanfragen direkt im Salon.", hours: "Öffnungszeiten werden in Kürze ergänzt.", footer: "Haarkunst. Klasse. St. Moritz.", top: "Nach oben",
   },
   en: {
-    nav: ["About us", "Services", "Signature Hair", "Contact"], booking: "Appointment enquiry", location: "HAIR ARTISTRY IN THE HEART OF THE ENGADIN",
-    title: "Coiffeur GLANZ", subtitle: "Beauty in its", italic: "finest form.",
-    intro: "Exclusive hair artistry, individual advice and timeless elegance in the heart of St. Moritz.", discover: "Explore services", scroll: "DISCOVER",
-    ribbon: ["Individual consultation", "Timeless elegance", "Alpine Luxury"],
+    nav: ["About us", "Services", "Signature Hair", "Contact"], booking: "Appointment enquiry", location: "MEN'S HAIRDRESSER IN THE HEART OF THE ENGADIN",
+    title: "Coiffeur GLANZ", subtitle: "Presence in its", italic: "finest form.",
+    intro: "Exclusive hair artistry for men: precision cuts, groomed beards and timeless elegance in the heart of St. Moritz.", discover: "Explore services", scroll: "DISCOVER",
+    ribbon: ["Exclusively for men", "Precision cuts", "Alpine Luxury"],
     aboutLabel: "THE GLANZ EXPERIENCE", aboutTitle: "A moment for you.", aboutItalic: "A glow that stays.",
-    about: "We believe true beauty is personal. A cut that suits you. A colour that lets you shine. And the wonderful feeling of being entirely yourself.",
-    aboutMore: "At Coiffeur GLANZ, your wishes take centre stage. With sensitivity, craftsmanship and an eye for the extraordinary, we dedicate ourselves to your individual look – calmly, personally and with attention to detail.",
-    servicesLabel: "CUT. COLOUR. CHARACTER.", servicesTitle: "Hair artistry,", servicesItalic: "all about you.",
+    about: "True class shows in the details. A cut that suits you. A beard that is well kept. And the wonderful feeling of being entirely yourself.",
+    aboutMore: "At Coiffeur GLANZ, men are in the best of hands. With sensitivity, craftsmanship and an eye for the extraordinary, we dedicate ourselves to your individual look – calmly, personally and with attention to detail.",
+    servicesLabel: "CUT. BEARD. CHARACTER.", servicesTitle: "Hair artistry for", servicesItalic: "the modern man.",
     services: [
-      { title: "Cut & Styling", description: "Clean shapes, natural movement and a look that highlights your personality.", detail: "Individual. Timeless. You." },
-      { title: "Colour & Shine", description: "From subtle shades to expressive colour – tailored to your own style.", detail: "Vibrant colour. Natural shine." },
-      { title: "Care & Consultation", description: "Thoughtful consultation and care tailored to your hair for a wonderful feeling.", detail: "Personal. Mindful. Every detail." },
+      { title: "Men's Cut", description: "Precision cuts with clean shapes, natural movement and a look that highlights your personality.", detail: "Individual. Timeless. You." },
+      { title: "Beard & Care", description: "From a crisp contour trim to a well-kept full beard – tailored to your type and your everyday.", detail: "Sharp lines. Natural shine." },
+      { title: "Colour & Consultation", description: "Subtle grey coverage, healthy colour and care tailored to your hair for a wonderful feeling.", detail: "Personal. Mindful. Every detail." },
     ],
-    galleryLabel: "SIGNATURE HAIR", galleryTitle: "The art of", galleryItalic: "making you shine.", galleryText: "Inspiration for your next look. Gentle movement, expressive shades and the beauty of healthy hair.", imageLabel: "Cut · Colour · Styling", inspiration: "Style inspiration",
-    contactLabel: "WE LOOK FORWARD TO WELCOMING YOU", contactTitle: "Your next", contactItalic: "moment to shine.", contactText: "A new look starts with a personal conversation. Visit us in St. Moritz.", address: "OUR LOCATION", directions: "Get directions", appointment: "APPOINTMENTS", appointmentText: "Enquire about an appointment in person at the salon.", hours: "Opening hours will be added shortly.", footer: "Hair artistry. Beauty. St. Moritz.", top: "Back to top",
+    galleryLabel: "SIGNATURE HAIR", galleryTitle: "The art of", galleryItalic: "shaping the modern man.", galleryText: "Inspiration for your next look. Precise fades, clean contours and the beauty of well-kept hair.", imageLabel: "Cut · Beard · Styling", inspiration: "Style inspiration",
+    contactLabel: "WE LOOK FORWARD TO WELCOMING YOU", contactTitle: "Your next", contactItalic: "moment to shine.", contactText: "A new look starts with a personal conversation. Visit us in St. Moritz – exclusively for men.", address: "OUR LOCATION", directions: "Get directions", appointment: "APPOINTMENTS", appointmentText: "Enquire about an appointment in person at the salon.", hours: "Opening hours will be added shortly.", footer: "Hair artistry. Class. St. Moritz.", top: "Back to top",
   },
 };
 const links = ["#about", "#services", "#gallery", "#contact"];
-const icons = [Scissors, Sparkles, Droplets];
+const icons = [Scissors, Droplets, Sparkles];
 
 function Index() {
   const [language, setLanguage] = useState<"de" | "en">("de");
@@ -98,7 +98,7 @@ function Index() {
       </header>
       <main>
         <section className="glanz-hero">
-          <img src={hero.url} alt={language === "de" ? "Präziser Bob mit natürlichen karamellfarbenen Highlights – Haarinspiration für Coiffeur GLANZ" : "Precision bob with natural caramel highlights – hair inspiration for Coiffeur GLANZ"} className="hero-image" fetchPriority="high" />
+          <img src={hero.url} alt={language === "de" ? "Herren mit präzise geschnittenem Haarschnitt und gepflegtem Bart im Salon Coiffeur GLANZ" : "Man with a precisely cut haircut and groomed beard at salon Coiffeur GLANZ"} className="hero-image" fetchPriority="high" />
           <div className="hero-shade" />
           <div className="page-width relative z-10 w-full py-16 md:py-20">
             <p className="eyebrow mb-6">{t.location}</p>
