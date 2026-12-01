@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep salon identity and location in the shared browser-safe salon module so contact links and address displays stay consistent.
+- Keep the GLANZ presentation on the index route with local German/English copy; no booking submission is enabled without verified salon contact details.

@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -34,7 +35,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -77,33 +78,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Coiffeur Saleh Herren – Premium Barber Shop in Chur" },
-      { name: "description", content: "Coiffeur Saleh Herren in Chur – Premium Herrenhaarschnitte, Skin Fade, Bartdesign, Hot Towel Shave & Grooming. Präzision, Stil und Schweizer Qualität. Jetzt Termin vereinbaren!" },
-      { name: "keywords", content: "Barber Chur, Herrenfriseur Chur, Coiffeur Herren Chur, Haarschnitt Chur, Bartpflege Chur, Skin Fade, Hot Towel Shave, Grooming Chur" },
-      { name: "author", content: "Coiffeur Saleh Herren" },
-      { name: "geo.region", content: "CH-GR" },
-      { name: "geo.placename", content: "Chur" },
-      { name: "geo.position", content: "46.850;9.532" },
-      { property: "og:title", content: "Coiffeur Saleh Herren – Premium Barber Shop in Chur" },
-      { property: "og:description", content: "Coiffeur Saleh Herren in Chur – Premium Herrenhaarschnitte, Skin Fade, Bartdesign, Hot Towel Shave & Grooming. Präzision, Stil und Schweizer Qualität. Jetzt Termin vereinbaren!" },
-      { property: "og:type", content: "website" },
-      { property: "og:locale", content: "de_CH" },
-      { property: "og:site_name", content: "Coiffeur Saleh Herren" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Coiffeur Saleh Herren – Premium Barber Shop in Chur" },
-      { name: "twitter:description", content: "Coiffeur Saleh Herren in Chur – Premium Herrenhaarschnitte, Skin Fade, Bartdesign, Hot Towel Shave & Grooming. Präzision, Stil und Schweizer Qualität. Jetzt Termin vereinbaren!" },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2c6a3a3f-5d3a-4d59-bda6-43231ece189f/id-preview-158b58a8--ff49143a-cfd7-4a31-bc2c-7073142b9146.lovable.app-1784566886301.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2c6a3a3f-5d3a-4d59-bda6-43231ece189f/id-preview-158b58a8--ff49143a-cfd7-4a31-bc2c-7073142b9146.lovable.app-1784566886301.png" },
+      { title: "Coiffeur GLANZ | St. Moritz" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -114,7 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="de">
       <head>
         <HeadContent />
       </head>
