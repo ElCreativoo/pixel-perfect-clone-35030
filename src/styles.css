@@ -77,7 +77,8 @@
 .section-space { padding-block: 96px; }
 .section-title { font-family: var(--font-display); font-size: 48px; font-weight: 400; line-height: 1.15; }
 .service-item { border-top: 1px solid var(--primary); padding-top: 25px; }
-.signature-image { width: 100%; height: 520px; object-fit: cover; object-position: center 42%; }
+.signature-figure { width: min(100%, 620px); margin-inline: auto; }
+.signature-image { display: block; width: 100%; height: auto; aspect-ratio: 603 / 743; object-fit: cover; border: 1px solid var(--border); }
 .film-section { background: var(--secondary); border-block: 1px solid var(--border); }
 .film-grid { display: grid; grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr); gap: 64px; align-items: center; }
 .film-copy { max-width: 340px; }
@@ -106,7 +107,6 @@
   .hero-caption { right: 20px; bottom: 18px; font-size: 8px; }
   .section-space { padding-block: 64px; }
   .section-title { font-size: 38px; }
-  .signature-image { height: auto; aspect-ratio: 3 / 2; }
   .film-grid { grid-template-columns: 1fr; gap: 28px; }
   .film-copy { max-width: 100%; }
   .film-title { font-size: 36px; }

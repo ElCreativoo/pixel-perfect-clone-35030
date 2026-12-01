@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { salon } from "@/lib/salon";
 import logo from "@/assets/coiffeur-glanz-logo.png.asset.json";
 import hero from "@/assets/glanz-men-hero.png.asset.json";
-import signature from "@/assets/glanz-men-signature.png.asset.json";
+import collage from "@/assets/glanz-hairstyle-collage.webp.asset.json";
 import { SalonFilm } from "@/components/salon-film";
 
 export const Route = createFileRoute("/")({
@@ -36,7 +36,7 @@ const copy = {
       { title: "Bart & Pflege", description: "Vom sauberen Konturschnitt bis zum gepflegten Vollbart – abgestimmt auf Ihren Typ und Ihren Alltag.", detail: "Klare Kanten. Natürlicher Glanz." },
       { title: "Farbe & Beratung", description: "Dezente Grau-Abdeckung, gesunde Haarfarben und auf Ihr Haar abgestimmte Pflege für ein rundum gutes Gefühl.", detail: "Persönlich. Achtsam. Bis ins Detail." },
     ],
-    galleryLabel: "SIGNATURE HAIR", galleryTitle: "Die Kunst,", galleryItalic: "den Herrn zu formen.", galleryText: "Inspiration für Ihren nächsten Look. Präzise Übergänge, klare Konturen und die Schönheit gepflegten Haares.", imageLabel: "Schnitt · Bart · Styling", inspiration: "Stil-Inspirationen",
+    galleryLabel: "SIGNATURE HAIR", galleryTitle: "Die Kunst,", galleryItalic: "den Herrn zu formen.", galleryText: "Inspiration für Ihren nächsten Look. Präzise Übergänge, klare Konturen und die Schönheit gepflegten Haares.", imageLabel: "Schnitt · Bart · Styling", galleryAlt: "Vintage-Collage mit verschiedenen Herrenfrisuren, klassischen Schnitten und gepflegten Bärten", inspiration: "Stil-Inspirationen",
     contactLabel: "WIR FREUEN UNS AUF SIE", contactTitle: "Ihr nächster", contactItalic: "Glanzmoment.", contactText: "Ein neuer Look beginnt mit einem persönlichen Gespräch. Besuchen Sie uns in St. Moritz – exklusiv für Herren.", address: "UNSER STANDORT", directions: "Route planen", appointment: "TERMINE", appointmentText: "Persönliche Terminanfragen direkt im Salon.", hours: "Öffnungszeiten werden in Kürze ergänzt.", footer: "Haarkunst. Klasse. St. Moritz.", top: "Nach oben",
   },
   en: {
@@ -54,7 +54,7 @@ const copy = {
       { title: "Beard & Care", description: "From a crisp contour trim to a well-kept full beard – tailored to your type and your everyday.", detail: "Sharp lines. Natural shine." },
       { title: "Colour & Consultation", description: "Subtle grey coverage, healthy colour and care tailored to your hair for a wonderful feeling.", detail: "Personal. Mindful. Every detail." },
     ],
-    galleryLabel: "SIGNATURE HAIR", galleryTitle: "The art of", galleryItalic: "shaping the modern man.", galleryText: "Inspiration for your next look. Precise fades, clean contours and the beauty of well-kept hair.", imageLabel: "Cut · Beard · Styling", inspiration: "Style inspiration",
+    galleryLabel: "SIGNATURE HAIR", galleryTitle: "The art of", galleryItalic: "shaping the modern man.", galleryText: "Inspiration for your next look. Precise fades, clean contours and the beauty of well-kept hair.", imageLabel: "Cut · Beard · Styling", galleryAlt: "Vintage collage of different men's hairstyles, classic cuts and groomed beards", inspiration: "Style inspiration",
     contactLabel: "WE LOOK FORWARD TO WELCOMING YOU", contactTitle: "Your next", contactItalic: "moment to shine.", contactText: "A new look starts with a personal conversation. Visit us in St. Moritz – exclusively for men.", address: "OUR LOCATION", directions: "Get directions", appointment: "APPOINTMENTS", appointmentText: "Enquire about an appointment in person at the salon.", hours: "Opening hours will be added shortly.", footer: "Hair artistry. Class. St. Moritz.", top: "Back to top",
   },
 };
@@ -140,7 +140,7 @@ function Index() {
         </section>
         <section id="gallery" className="section-space page-width reveal">
           <div className="mb-10 grid gap-6 md:grid-cols-2 md:items-end"><div><p className="eyebrow">{t.galleryLabel}</p><h2 className="section-title mt-5">{t.galleryTitle}<br /><em>{t.galleryItalic}</em></h2></div><p className="max-w-sm text-sm leading-7 text-muted-foreground md:justify-self-end">{t.galleryText}</p></div>
-          <figure><img src={signature.url} alt={t.imageLabel} className="signature-image" loading="lazy" /><figcaption className="mt-4 flex justify-between gap-4 text-xs text-muted-foreground"><span>{t.imageLabel}</span><span>{t.inspiration}</span></figcaption></figure>
+          <figure className="signature-figure"><img src={collage.url} alt={t.galleryAlt} className="signature-image" width="603" height="743" loading="lazy" decoding="async" /><figcaption className="mt-4 flex justify-between gap-4 text-xs text-muted-foreground"><span>{t.imageLabel}</span><span>{t.inspiration}</span></figcaption></figure>
         </section>
         <section id="contact" className="section-space contact-band border-y border-border">
           <div className="page-width reveal grid gap-12 md:grid-cols-2 md:gap-20">

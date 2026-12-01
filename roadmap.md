@@ -4,5 +4,5 @@
 - [x] Replace Saleh contact details with the St. Moritz address and map.
 - [x] Verify desktop and mobile navigation and layout.
 - [x] Integrate the uploaded salon film as a compact, automatically playing 27-second loop.
-- [ ] Place the uploaded men's hairstyle collage — waiting for the placement choice.
+- [x] Replace the Signature Hair gallery image with the uploaded men's hairstyle collage.
 - [ ] Add booking phone contact — waiting for the salon phone number.
