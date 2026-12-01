@@ -1,0 +1,105 @@
+import { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
+import film from "@/assets/glanz-salon-film.mp4.asset.json";
+import poster from "@/assets/glanz-salon-film-poster.jpg.asset.json";
+import { shouldRestartSalonFilm } from "@/lib/salon-film";
+
+type SalonFilmProps = {
+  title: string;
+  caption: string;
+  playLabel: string;
+  pauseLabel: string;
+};
+
+export function SalonFilm({ title, caption, playLabel, pauseLabel }: SalonFilmProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const userPausedRef = useRef(false);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const attemptPlay = () => {
+      if (userPausedRef.current || document.hidden) return;
+      video.muted = true;
+      void video.play().catch(() => setPlaying(false));
+    };
+    const syncPlayingState = () => setPlaying(!video.paused);
+    const handleVisibility = () => {
+      if (!document.hidden) attemptPlay();
+    };
+
+    video.muted = true;
+    attemptPlay();
+    video.addEventListener("loadeddata", attemptPlay);
+    video.addEventListener("canplay", attemptPlay);
+    video.addEventListener("play", syncPlayingState);
+    video.addEventListener("pause", syncPlayingState);
+    document.addEventListener("visibilitychange", handleVisibility);
+    window.addEventListener("pageshow", attemptPlay);
+
+    return () => {
+      video.removeEventListener("loadeddata", attemptPlay);
+      video.removeEventListener("canplay", attemptPlay);
+      video.removeEventListener("play", syncPlayingState);
+      video.removeEventListener("pause", syncPlayingState);
+      document.removeEventListener("visibilitychange", handleVisibility);
+      window.removeEventListener("pageshow", attemptPlay);
+    };
+  }, []);
+
+  const togglePlayback = () => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (video.paused) {
+      userPausedRef.current = false;
+      video.muted = true;
+      void video.play().catch(() => setPlaying(false));
+    } else {
+      userPausedRef.current = true;
+      video.pause();
+    }
+  };
+
+  const enforceLoopEnd = () => {
+    const video = videoRef.current;
+    if (!video || !shouldRestartSalonFilm(video.currentTime)) return;
+    video.currentTime = 0;
+    if (!userPausedRef.current) void video.play().catch(() => setPlaying(false));
+  };
+
+  return (
+    <figure className="film-frame">
+      <div className="film-player">
+        <video
+          ref={videoRef}
+          className="film-video"
+          src={film.url}
+          poster={poster.url}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-label={title}
+          onTimeUpdate={enforceLoopEnd}
+        />
+        <button
+          type="button"
+          className="film-toggle"
+          onClick={togglePlayback}
+          aria-label={playing ? pauseLabel : playLabel}
+        >
+          {playing ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
+          <span>{playing ? pauseLabel : playLabel}</span>
+        </button>
+      </div>
+      <figcaption className="film-caption">
+        <span>{caption}</span>
+        <span>00:27 · LOOP</span>
+      </figcaption>
+    </figure>
+  );
+}

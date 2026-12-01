@@ -78,6 +78,18 @@
 .section-title { font-family: var(--font-display); font-size: 48px; font-weight: 400; line-height: 1.15; }
 .service-item { border-top: 1px solid var(--primary); padding-top: 25px; }
 .signature-image { width: 100%; height: 520px; object-fit: cover; object-position: center 42%; }
+.film-section { background: var(--secondary); border-block: 1px solid var(--border); }
+.film-grid { display: grid; grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr); gap: 64px; align-items: center; }
+.film-copy { max-width: 340px; }
+.film-title { margin-top: 20px; font-family: var(--font-display); font-size: 42px; font-weight: 400; line-height: 1.12; }
+.film-text { margin-top: 20px; color: var(--muted-foreground); font-size: 14px; line-height: 1.8; }
+.film-frame { min-width: 0; margin: 0; }
+.film-player { position: relative; overflow: hidden; border: 1px solid var(--border); background: var(--background); }
+.film-video { display: block; width: 100%; aspect-ratio: 944 / 454; object-fit: cover; background: var(--background); }
+.film-toggle { position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 8px 12px; border: 1px solid var(--border); background: var(--background); color: var(--foreground); font-family: var(--font-sans); font-size: 10px; cursor: pointer; }
+.film-toggle:hover { border-color: var(--primary); color: var(--primary); }
+.film-toggle:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.film-caption { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; color: var(--muted-foreground); font-size: 10px; text-transform: uppercase; }
 .contact-band { background: var(--secondary); }
 .reveal { animation: glanz-enter 650ms ease both; }
 @keyframes glanz-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
@@ -95,5 +107,11 @@
   .section-space { padding-block: 64px; }
   .section-title { font-size: 38px; }
   .signature-image { height: auto; aspect-ratio: 3 / 2; }
+  .film-grid { grid-template-columns: 1fr; gap: 28px; }
+  .film-copy { max-width: 100%; }
+  .film-title { font-size: 36px; }
+  .film-toggle { right: 10px; bottom: 10px; }
+  .film-toggle span { display: none; }
+  .film-caption { font-size: 9px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
