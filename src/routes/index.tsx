@@ -4,7 +4,7 @@ import { ArrowUpRight, ArrowRight, MapPin, Menu, X, Scissors, Sparkles, Droplets
 import { Button } from "@/components/ui/button";
 import { salon } from "@/lib/salon";
 import logo from "@/assets/coiffeur-glanz-logo.png.asset.json";
-import hero from "@/assets/glanz-men-hero.png.asset.json";
+import hero from "@/assets/glanz-salon-hero.jpg.asset.json";
 import collage from "@/assets/glanz-hairstyle-collage.webp.asset.json";
 import { SalonFilm } from "@/components/salon-film";
 import contactFilm from "@/assets/glanz-contact-film.mp4.asset.json";
@@ -104,7 +104,7 @@ function Index() {
       </header>
       <main>
         <section className="glanz-hero">
-          <img src={hero.url} alt={language === "de" ? "Herren mit präzise geschnittenem Haarschnitt und gepflegtem Bart im Salon Coiffeur GLANZ" : "Man with a precisely cut haircut and groomed beard at salon Coiffeur GLANZ"} className="hero-image" fetchPriority="high" />
+          <img src={hero.url} alt={language === "de" ? "Herrencoiffeur-Salon mit dunkler Holzwand, Naturstein, schwarzem Lederstuhl und Blick ins Engadin" : "Men's hair salon interior with dark oak paneling, natural stone, black leather barber chair and Engadin view"} className="hero-image" fetchPriority="high" />
           <div className="hero-shade" />
           <div className="page-width relative z-10 w-full py-16 md:py-20">
             <p className="eyebrow mb-6">{t.location}</p>

@@ -24,7 +24,7 @@
   --border: oklch(0.34 0.017 81 / 0.6);
   --input: var(--border);
   --ring: var(--primary);
-  --hero-shade: linear-gradient(90deg, oklch(0.11 0.004 75 / 0.94), oklch(0.11 0.004 75 / 0.64) 42%, oklch(0.11 0.004 75 / 0.03) 78%);
+  --hero-shade: linear-gradient(90deg, oklch(0.11 0.004 75 / 0.78), oklch(0.11 0.004 75 / 0.42) 40%, oklch(0.11 0.004 75 / 0.02) 72%);
   --hero-mobile-shade: linear-gradient(90deg, oklch(0.11 0.004 75 / 0.93), oklch(0.11 0.004 75 / 0.58));
 }
 @theme inline {
@@ -66,7 +66,7 @@
 .nav-link { font-size: 12px; color: var(--secondary-foreground); }
 .nav-link:hover { color: var(--primary); }
 .glanz-hero { position: relative; min-height: 660px; display: flex; align-items: center; overflow: hidden; }
-.hero-image { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: center 32%; }
+.hero-image { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: center 55%; }
 .hero-shade { position: absolute; inset: 0; background: var(--hero-shade); }
 .eyebrow { font-size: 10px; font-weight: 600; text-transform: uppercase; color: var(--primary); line-height: 1.8; }
 .hero-brand { font-family: var(--font-display); font-size: 44px; font-weight: 500; line-height: 1.05; }
@@ -100,7 +100,7 @@
 @media (max-width: 767px) {
   .page-width { width: calc(100% - 40px); }
   .glanz-hero { display: block; min-height: 0; }
-  .hero-image { position: static; inset: auto; width: 100%; height: auto; aspect-ratio: 4 / 5; object-position: 55% center; }
+  .hero-image { position: static; inset: auto; width: 100%; height: auto; aspect-ratio: 4 / 5; object-position: 70% center; }
   .hero-shade { display: none; }
   .glanz-hero > .page-width { padding-block: 34px 40px; }
   .hero-caption { position: static; display: block; padding: 0 20px 22px; text-align: right; font-size: 8px; }
