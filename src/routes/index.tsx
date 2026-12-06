@@ -7,7 +7,6 @@ import { salonPrices } from "@/lib/salon-prices";
 import logoNavigation from "@/assets/glanz-logo-anthracite.webp.asset.json";
 import logoFooter from "@/assets/glanz-logo-gold.webp.asset.json";
 import hero from "@/assets/glanz-barber-craft.jpg.asset.json";
-import collage from "@/assets/glanz-hairstyle-collage.webp.asset.json";
 import classicHaircuts from "@/assets/glanz-classic-haircuts.png.asset.json";
 import beardStyles from "@/assets/glanz-beard-styles-aligned.png.asset.json";
 import { SalonFilm } from "@/components/salon-film";
@@ -26,7 +25,7 @@ export const Route = createFileRoute("/")({
 
 const copy = {
   de: {
-    nav: ["Über uns", "Leistungen", "Signature Hair", "Kontakt"], navBooking: "Termin buchen", booking: "Termin anfragen", location: "HERRENCOIFFEUR IM HERZEN DES ENGADINS",
+    nav: ["Über uns", "Leistungen", "Kontakt"], navBooking: "Termin buchen", booking: "Termin anfragen", location: "HERRENCOIFFEUR IM HERZEN DES ENGADINS",
     title: "Coiffeur GLANZ", subtitle: "Der Auftritt in", italic: "seiner besten Form.",
     intro: "Exklusive Haarkunst für den Herrn: präzise Schnitte, gepflegte Bärte und zeitlose Eleganz im Herzen von St. Moritz.", discover: "Leistungen entdecken", scroll: "ENTDECKEN",
     ribbon: ["Nur für Herren", "Präzise Schnitte", "Alpine Luxury"],
@@ -40,11 +39,10 @@ const copy = {
       { title: "Bart & Pflege", description: "Vom sauberen Konturschnitt bis zum gepflegten Vollbart – abgestimmt auf Ihren Typ und Ihren Alltag.", detail: "Klare Kanten. Natürlicher Glanz." },
       { title: "Farbe & Beratung", description: "Dezente Grau-Abdeckung, gesunde Haarfarben und auf Ihr Haar abgestimmte Pflege für ein rundum gutes Gefühl.", detail: "Persönlich. Achtsam. Bis ins Detail." },
     ],
-    galleryLabel: "SIGNATURE HAIR", galleryTitle: "Die Kunst,", galleryItalic: "den Herrn zu formen.", galleryText: "Inspiration für Ihren nächsten Look. Präzise Übergänge, klare Konturen und die Schönheit gepflegten Haares.", imageLabel: "Schnitt · Bart · Styling", galleryAlt: "Vintage-Collage mit verschiedenen Herrenfrisuren, klassischen Schnitten und gepflegten Bärten", inspiration: "Stil-Inspirationen",
     contactLabel: "WIR FREUEN UNS AUF SIE", contactTitle: "Ihr nächster", contactItalic: "Glanzmoment.", contactText: "Ein neuer Look beginnt mit einem persönlichen Gespräch. Besuchen Sie uns in St. Moritz – exklusiv für Herren.", address: "UNSER STANDORT", directions: "Route planen", appointment: "TERMINE", appointmentText: "Persönliche Terminanfragen direkt im Salon.", hours: "Öffnungszeiten werden in Kürze ergänzt.", contactFilmLabel: "GLANZ MOMENTE", contactFilmTitle: "Der letzte Schliff.", contactFilmCaption: "Sitz · Stil · Auftritt", footer: "Haarkunst. Klasse. St. Moritz.", top: "Nach oben",
   },
   en: {
-    nav: ["About us", "Services", "Signature Hair", "Contact"], navBooking: "Book an appointment", booking: "Appointment enquiry", location: "MEN'S HAIRDRESSER IN THE HEART OF THE ENGADIN",
+    nav: ["About us", "Services", "Contact"], navBooking: "Book an appointment", booking: "Appointment enquiry", location: "MEN'S HAIRDRESSER IN THE HEART OF THE ENGADIN",
     title: "Coiffeur GLANZ", subtitle: "Presence in its", italic: "finest form.",
     intro: "Exclusive hair artistry for men: precision cuts, groomed beards and timeless elegance in the heart of St. Moritz.", discover: "Explore services", scroll: "DISCOVER",
     ribbon: ["Exclusively for men", "Precision cuts", "Alpine Luxury"],
@@ -58,11 +56,10 @@ const copy = {
       { title: "Beard & Care", description: "From a crisp contour trim to a well-kept full beard – tailored to your type and your everyday.", detail: "Sharp lines. Natural shine." },
       { title: "Colour & Consultation", description: "Subtle grey coverage, healthy colour and care tailored to your hair for a wonderful feeling.", detail: "Personal. Mindful. Every detail." },
     ],
-    galleryLabel: "SIGNATURE HAIR", galleryTitle: "The art of", galleryItalic: "shaping the modern man.", galleryText: "Inspiration for your next look. Precise fades, clean contours and the beauty of well-kept hair.", imageLabel: "Cut · Beard · Styling", galleryAlt: "Vintage collage of different men's hairstyles, classic cuts and groomed beards", inspiration: "Style inspiration",
     contactLabel: "WE LOOK FORWARD TO WELCOMING YOU", contactTitle: "Your next", contactItalic: "moment to shine.", contactText: "A new look starts with a personal conversation. Visit us in St. Moritz – exclusively for men.", address: "OUR LOCATION", directions: "Get directions", appointment: "APPOINTMENTS", appointmentText: "Enquire about an appointment in person at the salon.", hours: "Opening hours will be added shortly.", contactFilmLabel: "GLANZ MOMENTS", contactFilmTitle: "The final touch.", contactFilmCaption: "Fit · Style · Presence", footer: "Hair artistry. Class. St. Moritz.", top: "Back to top",
   },
 };
-const links = ["#about", "#services", "#gallery", "#contact"];
+const links = ["#about", "#services", "#contact"];
 const icons = [Scissors, Droplets, Sparkles];
 
 function Index() {
@@ -150,10 +147,6 @@ function Index() {
               </dl>
             </div>
           </div>
-        </section>
-        <section id="gallery" className="section-space page-width reveal">
-          <div className="mb-10 grid gap-6 md:grid-cols-2 md:items-end"><div><p className="eyebrow">{t.galleryLabel}</p><h2 className="section-title mt-5">{t.galleryTitle}<br /><em>{t.galleryItalic}</em></h2></div><p className="max-w-sm text-sm leading-7 text-muted-foreground md:justify-self-end">{t.galleryText}</p></div>
-          <figure className="signature-figure"><img src={collage.url} alt={t.galleryAlt} className="signature-image" width="603" height="743" loading="lazy" decoding="async" /><figcaption className="mt-4 flex justify-between gap-4 text-xs text-muted-foreground"><span>{t.imageLabel}</span><span>{t.inspiration}</span></figcaption></figure>
         </section>
         <section id="contact" className="section-space contact-band border-y border-border">
           <div className="page-width reveal">
