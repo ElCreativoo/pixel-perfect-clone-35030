@@ -14,3 +14,4 @@
 - [x] Remove 00:23–00:24 from the combined film, keeping one automatically looping video.
 - [x] Remove the photo/poster wall sequence (Johnny Cash sign) from the film, keeping one automatically looping video.
 - [x] Remove both remaining poster-wall cutaways from the actual playing film and verify the new file in the website player.
+- [x] Restore the film and remove only the ~1-second Johnny Cash poster shot (19.0–19.8 s).
