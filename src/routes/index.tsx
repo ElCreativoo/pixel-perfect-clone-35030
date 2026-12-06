@@ -4,7 +4,7 @@ import { ArrowUpRight, ArrowRight, MapPin, Menu, X, Scissors, Sparkles, Droplets
 import { Button } from "@/components/ui/button";
 import { salon } from "@/lib/salon";
 import logoLight from "@/assets/glanz-logo-light.webp.asset.json";
-import logoDark from "@/assets/glanz-logo-dark.webp.asset.json";
+import logoDark from "@/assets/glanz-logo-dark-white.webp.asset.json";
 import hero from "@/assets/glanz-barber-craft.jpg.asset.json";
 import collage from "@/assets/glanz-hairstyle-collage.webp.asset.json";
 import { SalonFilm } from "@/components/salon-film";
