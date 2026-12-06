@@ -12,3 +12,4 @@
 - [x] Remove seconds 19–22 from the salon film and update its loop to 24 seconds.
 - [x] Attach the linked barber video so it starts directly after the current film and plays as one continuous video.
 - [x] Remove 00:23–00:24 from the combined film, keeping one automatically looping video.
+- [x] Remove the photo/poster wall sequence (Johnny Cash sign) from the film, keeping one automatically looping video.

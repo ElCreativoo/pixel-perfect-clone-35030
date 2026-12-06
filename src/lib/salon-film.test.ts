@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { SALON_FILM_LOOP_END, shouldRestartSalonFilm } from "./salon-film";
 
 describe("salon film loop", () => {
-  it("plays the combined film in full after removing second 23", () => {
-    expect(SALON_FILM_LOOP_END).toBe(57);
-    expect(shouldRestartSalonFilm(56.366667)).toBe(false);
+  it("plays the combined film in full after removing the photo-wall sequence", () => {
+    expect(SALON_FILM_LOOP_END).toBe(54);
+    expect(shouldRestartSalonFilm(53.666667)).toBe(false);
     expect(shouldRestartSalonFilm(SALON_FILM_LOOP_END)).toBe(true);
   });
 
