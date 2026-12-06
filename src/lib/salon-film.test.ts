@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { SALON_FILM_LOOP_END, shouldRestartSalonFilm } from "./salon-film";
 
 describe("salon film loop", () => {
-  it("plays both films as one 57-second video before looping", () => {
-    expect(SALON_FILM_LOOP_END).toBeGreaterThan(57);
-    expect(shouldRestartSalonFilm(57)).toBe(false);
+  it("plays the combined film in full after removing second 23", () => {
+    expect(SALON_FILM_LOOP_END).toBe(57);
+    expect(shouldRestartSalonFilm(56.366667)).toBe(false);
     expect(shouldRestartSalonFilm(SALON_FILM_LOOP_END)).toBe(true);
   });
 
