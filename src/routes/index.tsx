@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, ArrowRight, MapPin, Menu, X, Scissors, Sparkles, Droplets } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { salon } from "@/lib/salon";
+import { salonPrices } from "@/lib/salon-prices";
 import logoNavigation from "@/assets/glanz-logo-anthracite.webp.asset.json";
 import logoFooter from "@/assets/glanz-logo-gold.webp.asset.json";
 import hero from "@/assets/glanz-barber-craft.jpg.asset.json";
@@ -137,6 +138,18 @@ function Index() {
           <div className="page-width reveal">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="eyebrow">{t.servicesLabel}</p><h2 className="section-title mt-5">{t.servicesTitle} <em>{t.servicesItalic}</em></h2></div><span className="font-display text-xl text-muted-foreground">L’art du cheveu.</span></div>
             <div className="mt-14 grid gap-8 md:grid-cols-3 md:gap-10">{t.services.map((service, i) => { const Icon = icons[i] ?? Scissors; return <article key={service.title} className="service-item"><div className="mb-9 flex items-center justify-between"><Icon className="service-icon size-7" strokeWidth={1} /><span className="font-display text-lg text-muted-foreground">0{i + 1}</span></div><h3 className="font-display text-3xl">{service.title}</h3><p className="mt-4 min-h-20 text-sm leading-7 text-muted-foreground">{service.description}</p><p className="service-detail mt-6 border-t border-border pt-5 text-xs">{service.detail}</p></article>; })}</div>
+            <div id="prices" className="mt-20 border-t border-border pt-10" aria-labelledby="prices-title">
+              <div className="mb-8 flex items-end justify-between gap-4">
+                <h3 id="prices-title" className="font-display text-4xl text-foreground">{language === "de" ? "Preisliste" : "Price list"}</h3>
+                <span className="eyebrow">CHF</span>
+              </div>
+              <dl className="grid gap-x-16 md:grid-cols-2">
+                {salonPrices.map(service => <div key={service.id} className="flex items-baseline justify-between gap-6 border-b border-border py-5">
+                  <dt className="min-w-0 text-sm leading-6 text-foreground md:text-base">{service[language]}</dt>
+                  <dd className="shrink-0 font-display text-2xl tabular-nums text-foreground">{service.chf}.–</dd>
+                </div>)}
+              </dl>
+            </div>
           </div>
         </section>
         <section id="gallery" className="section-space page-width reveal">
