@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
-import film from "@/assets/glanz-salon-film.mp4.asset.json";
+import film from "@/assets/glanz-salon-film-cut.mp4.asset.json";
 import poster from "@/assets/glanz-salon-film-poster.jpg.asset.json";
 import { SALON_FILM_LOOP_END, shouldRestartSalonFilm } from "@/lib/salon-film";
 
@@ -23,7 +23,7 @@ export function SalonFilm({
   src = film.url,
   posterUrl = poster.url,
   loopEnd = SALON_FILM_LOOP_END,
-  durationLabel = "00:27 · LOOP",
+  durationLabel = "00:24 · LOOP",
 }: SalonFilmProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const userPausedRef = useRef(false);

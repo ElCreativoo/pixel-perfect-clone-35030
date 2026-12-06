@@ -8,4 +8,5 @@
 - [x] Integrate the second uploaded film as an automatically playing 19-second loop in the contact section.
 - [x] Replace the hero with authentic men's grooming photography and a more expressive desktop/mobile presentation.
 - [x] Integrate the horizontal GLANZ vector logo (G monogram + wordmark) in header and footer.
-- [ ] Add booking phone contact — waiting for the salon phone number.
+- [x] Add booking phone contact using the verified salon phone number.
+- [x] Remove seconds 19–22 from the salon film and update its loop to 24 seconds.
