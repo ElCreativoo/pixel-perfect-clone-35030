@@ -5,32 +5,39 @@
 
 :root {
   --radius: 0.375rem;
-  --background: oklch(0.145 0.004 75);
-  --foreground: oklch(0.94 0.016 88);
-  --card: oklch(0.19 0.004 75);
+  --cream: #F2EDE5;
+  --anthracite: #24211F;
+  --body-on-light: #51483F;
+  --gold-on-light: #806238;
+  --gold-on-dark: #BFA477;
+  --background: var(--cream);
+  --foreground: var(--anthracite);
+  --card: #F8F5F0;
   --card-foreground: var(--foreground);
   --popover: var(--background);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.76 0.084 81);
-  --primary-foreground: oklch(0.17 0.007 75);
-  --secondary: oklch(0.185 0.005 75);
-  --secondary-foreground: oklch(0.84 0.012 88);
-  --muted: oklch(0.23 0.004 75);
-  --muted-foreground: oklch(0.66 0.012 88);
-  --accent: oklch(0.25 0.015 81);
-  --accent-foreground: var(--foreground);
-  --destructive: oklch(0.65 0.2 25);
-  --destructive-foreground: var(--foreground);
-  --border: oklch(0.34 0.017 81 / 0.6);
+  --primary: var(--anthracite);
+  --primary-foreground: var(--cream);
+  --secondary: #E9E1D7;
+  --secondary-foreground: var(--anthracite);
+  --muted: #E7DED2;
+  --muted-foreground: var(--body-on-light);
+  --accent: #E4D8C8;
+  --accent-foreground: var(--anthracite);
+  --destructive: #A44535;
+  --destructive-foreground: var(--cream);
+  --border: rgb(36 33 31 / 0.18);
   --input: var(--border);
-  --ring: var(--primary);
-  --navigation-background: oklch(0.9477862855 0.0119569886 79.78384372); /* #F2EDE5 */
-  --navigation-foreground: oklch(0.25 0.009 75);
-  --navigation-muted: oklch(0.47 0.015 75);
-  --navigation-border: oklch(0.82 0.018 78);
-  --navigation-accent: oklch(0.89 0.02 78);
-  --hero-shade: linear-gradient(90deg, oklch(0.11 0.004 75 / 0.9), oklch(0.11 0.004 75 / 0.52) 36%, transparent 65%);
-  --hero-mobile-shade: linear-gradient(180deg, transparent 8%, oklch(0.11 0.004 75 / 0.22) 30%, oklch(0.11 0.004 75 / 0.92) 53%, var(--background) 100%);
+  --ring: var(--gold-on-light);
+  --accent-text: var(--gold-on-light);
+  --heading-accent: var(--gold-on-light);
+  --navigation-background: var(--cream);
+  --navigation-foreground: var(--anthracite);
+  --navigation-muted: var(--body-on-light);
+  --navigation-border: rgb(36 33 31 / 0.18);
+  --navigation-accent: #E4D8C8;
+  --hero-shade: linear-gradient(90deg, rgb(36 33 31 / 0.92), rgb(36 33 31 / 0.58) 36%, transparent 68%);
+  --hero-mobile-shade: linear-gradient(180deg, transparent 8%, rgb(36 33 31 / 0.24) 30%, rgb(36 33 31 / 0.94) 53%, var(--anthracite) 100%);
 }
 @theme inline {
   --font-sans: "Manrope", sans-serif;
@@ -67,28 +74,50 @@
   ::selection { background: var(--primary); color: var(--primary-foreground); }
 }
 .page-width { width: min(1200px, calc(100% - 96px)); margin-inline: auto; }
-.site-header { --background: var(--navigation-background); --foreground: var(--navigation-foreground); --muted-foreground: var(--navigation-muted); --border: var(--navigation-border); --primary: var(--navigation-foreground); --primary-foreground: var(--navigation-background); --accent: var(--navigation-accent); --accent-foreground: var(--navigation-foreground); --ring: var(--navigation-foreground); position: sticky; top: 0; z-index: 50; background: var(--background); color: var(--foreground); border-bottom: 1px solid var(--border); }
+.site-header { --background: var(--navigation-background); --foreground: var(--navigation-foreground); --muted-foreground: var(--navigation-muted); --border: var(--navigation-border); --primary: var(--navigation-foreground); --primary-foreground: var(--navigation-background); --accent: var(--navigation-accent); --accent-foreground: var(--navigation-foreground); --accent-text: var(--gold-on-light); --heading-accent: var(--gold-on-light); --ring: var(--navigation-foreground); position: sticky; top: 0; z-index: 50; background: var(--background); color: var(--foreground); border-bottom: 1px solid var(--border); }
 .nav-link { font-size: 13px; color: var(--foreground); }
 .nav-link:hover { color: var(--muted-foreground); }
-.glanz-hero { position: relative; min-height: min(720px, calc(100svh - 160px)); display: flex; align-items: center; overflow: hidden; }
+.glanz-hero, .film-section, .contact-band, .site-footer {
+  --background: var(--anthracite);
+  --foreground: var(--cream);
+  --card: #2D2926;
+  --card-foreground: var(--cream);
+  --primary: var(--gold-on-dark);
+  --primary-foreground: var(--anthracite);
+  --secondary: #302B27;
+  --secondary-foreground: var(--cream);
+  --muted: #39332E;
+  --muted-foreground: #D1C5B7;
+  --accent: #3B342E;
+  --accent-foreground: var(--cream);
+  --border: rgb(242 237 229 / 0.2);
+  --input: var(--border);
+  --ring: var(--gold-on-dark);
+  --accent-text: var(--gold-on-dark);
+  --heading-accent: var(--gold-on-dark);
+  color: var(--foreground);
+}
+.glanz-hero { position: relative; min-height: min(720px, calc(100svh - 160px)); display: flex; align-items: center; overflow: hidden; background: var(--background); }
 .hero-image { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: center 38%; animation: hero-focus 1400ms ease-out both; }
 .hero-shade { position: absolute; inset: 0; background: var(--hero-shade); }
 .hero-copy { animation: glanz-enter 800ms 120ms ease both; }
 .hero-copy > .eyebrow { display: flex; align-items: center; gap: 16px; }
 .hero-copy > .eyebrow::before { content: ""; width: 36px; height: 1px; background: var(--primary); flex-shrink: 0; }
 @keyframes hero-focus { from { transform: scale(1.045); } to { transform: scale(1); } }
-.eyebrow { font-size: 10px; font-weight: 600; text-transform: uppercase; color: var(--primary); line-height: 1.8; }
+.eyebrow { font-size: 10px; font-weight: 600; text-transform: uppercase; color: var(--accent-text); line-height: 1.8; }
 .hero-brand { font-family: var(--font-display); font-size: 82px; font-weight: 500; line-height: 1.05; }
 .hero-headline { font-family: var(--font-display); font-size: 54px; font-weight: 400; line-height: 1.05; }
-.hero-headline em, .section-title em { font-weight: 400; color: var(--primary); }
+.hero-headline em, .section-title em { font-weight: 400; color: var(--heading-accent); }
 .hero-caption { position: absolute; right: 48px; bottom: 25px; color: var(--secondary-foreground); font-size: 9px; }
-.brand-ribbon { padding-block: 25px; border-bottom: 1px solid var(--border); color: var(--secondary-foreground); }
+.brand-ribbon { padding-block: 25px; border-bottom: 1px solid var(--border); background: var(--secondary); color: var(--secondary-foreground); }
+.ribbon-icon, .service-icon, .service-detail { color: var(--accent-text); }
 .section-space { padding-block: 96px; }
 .section-title { font-family: var(--font-display); font-size: 48px; font-weight: 400; line-height: 1.15; }
-.service-item { border-top: 1px solid var(--primary); padding-top: 25px; }
+.services-section { background: var(--background); }
+.service-item { border-top: 1px solid var(--accent-text); padding-top: 25px; }
 .signature-figure { width: min(100%, 620px); margin-inline: auto; }
 .signature-image { display: block; width: 100%; height: auto; aspect-ratio: 603 / 743; object-fit: cover; border: 1px solid var(--border); }
-.film-section { background: var(--secondary); border-block: 1px solid var(--border); }
+.film-section { background: var(--background); border-block: 1px solid var(--border); }
 .film-grid { display: grid; grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr); gap: 64px; align-items: center; }
 .film-copy { max-width: 340px; }
 .film-title { margin-top: 20px; font-family: var(--font-display); font-size: 42px; font-weight: 400; line-height: 1.12; }
@@ -102,7 +131,8 @@
 .film-caption { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; color: var(--muted-foreground); font-size: 10px; text-transform: uppercase; }
 .contact-film { margin-top: 56px; }
 .contact-film .film-video { aspect-ratio: 1280 / 540; }
-.contact-band { background: var(--secondary); }
+.contact-band { background: var(--background); }
+.site-footer { background: var(--background); }
 .reveal { animation: glanz-enter 650ms ease both; }
 @keyframes glanz-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @media (min-width: 768px) and (max-width: 1023px) { .hero-brand { font-size: 64px; } }

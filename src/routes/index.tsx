@@ -3,8 +3,8 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, ArrowRight, MapPin, Menu, X, Scissors, Sparkles, Droplets } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { salon } from "@/lib/salon";
-import logoLight from "@/assets/glanz-logo-light.webp.asset.json";
-import logoDark from "@/assets/glanz-logo-dark-white.webp.asset.json";
+import logoNavigation from "@/assets/glanz-logo-anthracite.webp.asset.json";
+import logoFooter from "@/assets/glanz-logo-gold.webp.asset.json";
 import hero from "@/assets/glanz-barber-craft.jpg.asset.json";
 import collage from "@/assets/glanz-hairstyle-collage.webp.asset.json";
 import { SalonFilm } from "@/components/salon-film";
@@ -83,7 +83,7 @@ function Index() {
       <header className="site-header">
         <div className="page-width flex h-24 items-center justify-between gap-4">
           <a href="#top" onClick={closeMenu} aria-label="Coiffeur GLANZ – Startseite" className="shrink-0">
-            <img src={logoLight.url} alt="Coiffeur GLANZ St. Moritz" width={1731} height={439} className="h-11 w-auto md:h-14" />
+            <img src={logoNavigation.url} alt="Coiffeur GLANZ St. Moritz" width={1731} height={439} className="h-11 w-auto md:h-14" />
           </a>
           <nav aria-label="Hauptnavigation" className="hidden items-center gap-7 lg:flex">
             {links.map((href, i) => <a key={href} href={href} className="nav-link">{t.nav[i]}</a>)}
@@ -119,7 +119,7 @@ function Index() {
           </div>
           <span className="hero-caption">ST. MORITZ · ENGADIN · SWITZERLAND</span>
         </section>
-        <div className="brand-ribbon"><div className="page-width flex flex-wrap items-center justify-center gap-x-12 gap-y-4">{t.ribbon.map(item => <span key={item} className="flex items-center gap-3 text-xs uppercase"><Sparkles className="size-3 text-primary" />{item}</span>)}</div></div>
+        <div className="brand-ribbon"><div className="page-width flex flex-wrap items-center justify-center gap-x-12 gap-y-4">{t.ribbon.map(item => <span key={item} className="flex items-center gap-3 text-xs uppercase"><Sparkles className="ribbon-icon size-3" />{item}</span>)}</div></div>
         <section id="about" className="section-space page-width reveal">
           <div className="grid gap-10 md:grid-cols-2 md:gap-20">
             <div><p className="eyebrow">{t.aboutLabel}</p><h2 className="section-title mt-5">{t.aboutTitle}<br /><em>{t.aboutItalic}</em></h2><div className="mt-8 h-px w-16 bg-primary" /></div>
@@ -136,10 +136,10 @@ function Index() {
             <SalonFilm title={t.filmTitle} caption={t.filmCaption} playLabel={t.playFilm} pauseLabel={t.pauseFilm} />
           </div>
         </section>
-        <section id="services" className="section-space border-y border-border bg-secondary">
+        <section id="services" className="services-section section-space border-y border-border">
           <div className="page-width reveal">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="eyebrow">{t.servicesLabel}</p><h2 className="section-title mt-5">{t.servicesTitle} <em>{t.servicesItalic}</em></h2></div><span className="font-display text-xl text-muted-foreground">L’art du cheveu.</span></div>
-            <div className="mt-14 grid gap-8 md:grid-cols-3 md:gap-10">{t.services.map((service, i) => { const Icon = icons[i] ?? Scissors; return <article key={service.title} className="service-item"><div className="mb-9 flex items-center justify-between"><Icon className="size-7 text-primary" strokeWidth={1} /><span className="font-display text-lg text-muted-foreground">0{i + 1}</span></div><h3 className="font-display text-3xl">{service.title}</h3><p className="mt-4 min-h-20 text-sm leading-7 text-muted-foreground">{service.description}</p><p className="mt-6 border-t border-border pt-5 text-xs text-primary">{service.detail}</p></article>; })}</div>
+            <div className="mt-14 grid gap-8 md:grid-cols-3 md:gap-10">{t.services.map((service, i) => { const Icon = icons[i] ?? Scissors; return <article key={service.title} className="service-item"><div className="mb-9 flex items-center justify-between"><Icon className="service-icon size-7" strokeWidth={1} /><span className="font-display text-lg text-muted-foreground">0{i + 1}</span></div><h3 className="font-display text-3xl">{service.title}</h3><p className="mt-4 min-h-20 text-sm leading-7 text-muted-foreground">{service.description}</p><p className="service-detail mt-6 border-t border-border pt-5 text-xs">{service.detail}</p></article>; })}</div>
           </div>
         </section>
         <section id="gallery" className="section-space page-width reveal">
@@ -159,7 +159,7 @@ function Index() {
           </div>
         </section>
       </main>
-      <footer className="page-width py-12"><div className="flex flex-col items-center justify-between gap-8 md:flex-row"><a href="#top" aria-label="Coiffeur GLANZ"><img src={logoDark.url} alt="Coiffeur GLANZ St. Moritz" width={1731} height={439} className="h-14 w-auto md:h-16" loading="lazy" /></a><p className="font-display text-xl text-muted-foreground">{t.footer}</p><Button asChild variant="ghost" className="text-muted-foreground"><a href="#top">{t.top}<ArrowUpRight /></a></Button></div><div className="mt-8 border-t border-border pt-6 text-center text-xs text-muted-foreground md:text-left">© 2026 Coiffeur GLANZ · St. Moritz</div></footer>
+      <footer className="site-footer"><div className="page-width py-12"><div className="flex flex-col items-center justify-between gap-8 md:flex-row"><a href="#top" aria-label="Coiffeur GLANZ"><img src={logoFooter.url} alt="Coiffeur GLANZ St. Moritz" width={1731} height={439} className="h-14 w-auto md:h-16" loading="lazy" /></a><p className="font-display text-xl text-muted-foreground">{t.footer}</p><Button asChild variant="ghost" className="text-muted-foreground"><a href="#top">{t.top}<ArrowUpRight /></a></Button></div><div className="mt-8 border-t border-border pt-6 text-center text-xs text-muted-foreground md:text-left">© 2026 Coiffeur GLANZ · St. Moritz</div></div></footer>
     </div>
   );
 }
