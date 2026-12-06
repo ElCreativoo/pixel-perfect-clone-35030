@@ -31,7 +31,7 @@ const copy = {
     aboutLabel: "THE GLANZ EXPERIENCE", aboutTitle: "Ein Moment für Sie.", aboutItalic: "Ein Glanz, der bleibt.",
     about: "Wahre Klasse zeigt sich im Detail. Ein Schnitt, der zu Ihnen passt. Ein Bart, der gepflegt ist. Und das gute Gefühl, ganz bei sich anzukommen.",
     aboutMore: "Bei Coiffeur GLANZ sind Herren in besten Händen. Mit Feingefühl, handwerklicher Sorgfalt und einem Blick für das Besondere widmen wir uns Ihrem individuellen Look – ruhig, persönlich und mit Liebe zum Detail.",
-    filmLabel: "GLANZ IN BEWEGUNG", filmTitle: "Handwerk, das man sieht.", filmText: "Ein kurzer Einblick in Präzision, Ritual und Stil – als leiser Film mittendrin.", filmCaption: "Schnitt · Stil · Ritual", playFilm: "Film abspielen", pauseFilm: "Film pausieren",
+    filmCaption: "Schnitt · Stil · Ritual", playFilm: "Film abspielen", pauseFilm: "Film pausieren",
     servicesLabel: "SCHNITT. BART. CHARAKTER.", servicesTitle: "Haarkunst für", servicesItalic: "den Herrn.",
     services: [
       { title: "Herrenschnitt", description: "Präzise Schnitte mit klarer Form, natürlicher Bewegung und einem Look, der Ihre Persönlichkeit unterstreicht.", detail: "Individuell. Zeitlos. Sie." },
@@ -49,7 +49,7 @@ const copy = {
     aboutLabel: "THE GLANZ EXPERIENCE", aboutTitle: "A moment for you.", aboutItalic: "A glow that stays.",
     about: "True class shows in the details. A cut that suits you. A beard that is well kept. And the wonderful feeling of being entirely yourself.",
     aboutMore: "At Coiffeur GLANZ, men are in the best of hands. With sensitivity, craftsmanship and an eye for the extraordinary, we dedicate ourselves to your individual look – calmly, personally and with attention to detail.",
-    filmLabel: "GLANZ IN MOTION", filmTitle: "Craftsmanship you can see.", filmText: "A short glimpse into precision, ritual and style – a quiet film at the heart of the page.", filmCaption: "Cut · Style · Ritual", playFilm: "Play film", pauseFilm: "Pause film",
+    filmCaption: "Cut · Style · Ritual", playFilm: "Play film", pauseFilm: "Pause film",
     servicesLabel: "CUT. BEARD. CHARACTER.", servicesTitle: "Hair artistry for", servicesItalic: "the modern man.",
     services: [
       { title: "Men's Cut", description: "Precision cuts with clean shapes, natural movement and a look that highlights your personality.", detail: "Individual. Timeless. You." },
@@ -123,15 +123,8 @@ function Index() {
             <div><p className="eyebrow">{t.aboutLabel}</p><h2 className="section-title mt-5">{t.aboutTitle}<br /><em>{t.aboutItalic}</em></h2><div className="mt-8 h-px w-16 bg-primary" /></div>
             <div className="md:pt-10"><p className="font-display text-2xl leading-relaxed text-foreground">{t.about}</p><p className="mt-6 text-sm leading-7 text-muted-foreground">{t.aboutMore}</p></div>
           </div>
-        </section>
-        <section className="film-section section-space" aria-labelledby="film-title">
-          <div className="page-width reveal film-grid">
-            <div className="film-copy">
-              <p className="eyebrow">{t.filmLabel}</p>
-              <h2 id="film-title" className="film-title">{t.filmTitle}</h2>
-              <p className="film-text">{t.filmText}</p>
-            </div>
-            <SalonFilm title={t.filmTitle} caption={t.filmCaption} playLabel={t.playFilm} pauseLabel={t.pauseFilm} />
+          <div className="about-film mt-16">
+            <SalonFilm title={t.aboutTitle} caption={t.filmCaption} playLabel={t.playFilm} pauseLabel={t.pauseFilm} />
           </div>
         </section>
         <section id="services" className="services-section section-space border-y border-border">

@@ -77,7 +77,7 @@
 .site-header { --background: var(--navigation-background); --foreground: var(--navigation-foreground); --muted-foreground: var(--navigation-muted); --border: var(--navigation-border); --primary: var(--navigation-foreground); --primary-foreground: var(--navigation-background); --accent: var(--navigation-accent); --accent-foreground: var(--navigation-foreground); --accent-text: var(--gold-on-light); --heading-accent: var(--gold-on-light); --ring: var(--navigation-foreground); position: sticky; top: 0; z-index: 50; background: var(--background); color: var(--foreground); border-bottom: 1px solid var(--border); }
 .nav-link { font-size: 13px; color: var(--foreground); }
 .nav-link:hover { color: var(--muted-foreground); }
-.glanz-hero, .film-section, .contact-band, .site-footer {
+.glanz-hero, .contact-band, .site-footer {
   --background: var(--anthracite);
   --foreground: var(--cream);
   --card: #2D2926;
@@ -117,11 +117,7 @@
 .service-item { border-top: 1px solid var(--accent-text); padding-top: 25px; }
 .signature-figure { width: min(100%, 620px); margin-inline: auto; }
 .signature-image { display: block; width: 100%; height: auto; aspect-ratio: 603 / 743; object-fit: cover; border: 1px solid var(--border); }
-.film-section { background: var(--background); border-block: 1px solid var(--border); }
-.film-grid { display: grid; grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr); gap: 64px; align-items: center; }
-.film-copy { max-width: 340px; }
-.film-title { margin-top: 20px; font-family: var(--font-display); font-size: 42px; font-weight: 400; line-height: 1.12; }
-.film-text { margin-top: 20px; color: var(--muted-foreground); font-size: 14px; line-height: 1.8; }
+.about-film { max-width: 900px; margin-inline: auto; }
 .film-frame { min-width: 0; margin: 0; }
 .film-player { position: relative; overflow: hidden; border: 1px solid var(--border); background: var(--background); }
 .film-video { display: block; width: 100%; aspect-ratio: 944 / 454; object-fit: cover; background: var(--background); }
@@ -152,9 +148,6 @@
   .hero-caption { right: 20px; bottom: 15px; font-size: 7px; }
   .section-space { padding-block: 64px; }
   .section-title { font-size: 38px; }
-  .film-grid { grid-template-columns: 1fr; gap: 28px; }
-  .film-copy { max-width: 100%; }
-  .film-title { font-size: 36px; }
   .film-toggle { right: 10px; bottom: 10px; }
   .film-toggle span { display: none; }
   .film-caption { font-size: 9px; }
