@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, ArrowRight, MapPin, Menu, X, Scissors, Sparkles, Droplets } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { salon } from "@/lib/salon";
-import { GlanzLogo } from "@/components/glanz-logo";
+import logoLight from "@/assets/glanz-logo-light.webp.asset.json";
+import logoDark from "@/assets/glanz-logo-dark.webp.asset.json";
 import hero from "@/assets/glanz-barber-craft.jpg.asset.json";
 import collage from "@/assets/glanz-hairstyle-collage.webp.asset.json";
 import { SalonFilm } from "@/components/salon-film";
@@ -82,7 +83,7 @@ function Index() {
       <header className="site-header">
         <div className="page-width flex h-24 items-center justify-between gap-4">
           <a href="#top" onClick={closeMenu} aria-label="Coiffeur GLANZ – Startseite" className="shrink-0">
-            <GlanzLogo className="h-12 w-auto md:h-14" />
+            <img src={logoLight.url} alt="Coiffeur GLANZ St. Moritz" width={1731} height={439} className="h-11 w-auto md:h-14" />
           </a>
           <nav aria-label="Hauptnavigation" className="hidden items-center gap-7 lg:flex">
             {links.map((href, i) => <a key={href} href={href} className="nav-link">{t.nav[i]}</a>)}
@@ -158,7 +159,7 @@ function Index() {
           </div>
         </section>
       </main>
-      <footer className="page-width py-12"><div className="flex flex-col items-center justify-between gap-8 md:flex-row"><a href="#top" aria-label="Coiffeur GLANZ"><GlanzLogo className="h-16 w-auto md:h-20" /></a><p className="font-display text-xl text-muted-foreground">{t.footer}</p><Button asChild variant="ghost" className="text-muted-foreground"><a href="#top">{t.top}<ArrowUpRight /></a></Button></div><div className="mt-8 border-t border-border pt-6 text-center text-xs text-muted-foreground md:text-left">© 2026 Coiffeur GLANZ · St. Moritz</div></footer>
+      <footer className="page-width py-12"><div className="flex flex-col items-center justify-between gap-8 md:flex-row"><a href="#top" aria-label="Coiffeur GLANZ"><img src={logoDark.url} alt="Coiffeur GLANZ St. Moritz" width={1731} height={439} className="h-14 w-auto md:h-16" loading="lazy" /></a><p className="font-display text-xl text-muted-foreground">{t.footer}</p><Button asChild variant="ghost" className="text-muted-foreground"><a href="#top">{t.top}<ArrowUpRight /></a></Button></div><div className="mt-8 border-t border-border pt-6 text-center text-xs text-muted-foreground md:text-left">© 2026 Coiffeur GLANZ · St. Moritz</div></footer>
     </div>
   );
 }

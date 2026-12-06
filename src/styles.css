@@ -29,8 +29,6 @@
   --navigation-muted: oklch(0.47 0.015 75);
   --navigation-border: oklch(0.82 0.018 78);
   --navigation-accent: oklch(0.89 0.02 78);
-  --logo-gold: #E7CD96;
-  --logo-gold-deep: #A9823F;
   --hero-shade: linear-gradient(90deg, oklch(0.11 0.004 75 / 0.9), oklch(0.11 0.004 75 / 0.52) 36%, transparent 65%);
   --hero-mobile-shade: linear-gradient(180deg, transparent 8%, oklch(0.11 0.004 75 / 0.22) 30%, oklch(0.11 0.004 75 / 0.92) 53%, var(--background) 100%);
 }
@@ -69,7 +67,7 @@
   ::selection { background: var(--primary); color: var(--primary-foreground); }
 }
 .page-width { width: min(1200px, calc(100% - 96px)); margin-inline: auto; }
-.site-header { --background: var(--navigation-background); --foreground: var(--navigation-foreground); --muted-foreground: var(--navigation-muted); --border: var(--navigation-border); --primary: var(--navigation-foreground); --primary-foreground: var(--navigation-background); --accent: var(--navigation-accent); --accent-foreground: var(--navigation-foreground); --ring: var(--navigation-foreground); --logo-gold: #C9A66B; --logo-gold-deep: #A87E42; position: sticky; top: 0; z-index: 50; background: var(--background); color: var(--foreground); border-bottom: 1px solid var(--border); }
+.site-header { --background: var(--navigation-background); --foreground: var(--navigation-foreground); --muted-foreground: var(--navigation-muted); --border: var(--navigation-border); --primary: var(--navigation-foreground); --primary-foreground: var(--navigation-background); --accent: var(--navigation-accent); --accent-foreground: var(--navigation-foreground); --ring: var(--navigation-foreground); position: sticky; top: 0; z-index: 50; background: var(--background); color: var(--foreground); border-bottom: 1px solid var(--border); }
 .nav-link { font-size: 13px; color: var(--foreground); }
 .nav-link:hover { color: var(--muted-foreground); }
 .glanz-hero { position: relative; min-height: min(720px, calc(100svh - 160px)); display: flex; align-items: center; overflow: hidden; }
