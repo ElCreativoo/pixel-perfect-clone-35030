@@ -149,10 +149,14 @@ function Index() {
             <div><p className="eyebrow">{t.contactLabel}</p><h2 className="section-title mt-5">{t.contactTitle}<br /><em>{t.contactItalic}</em></h2><p className="mt-6 max-w-sm text-sm leading-7 text-muted-foreground">{t.contactText}</p></div>
             <div className="md:pt-3"><p className="eyebrow">{t.address}</p><address className="mt-5 font-display text-2xl not-italic">Coiffeur GLANZ<br />{salon.street}<br />{salon.city}, Schweiz</address><Button asChild variant="outline" className="mt-6 h-12 rounded-none border-primary/40 bg-transparent px-6"><a href={salon.mapsUrl} target="_blank" rel="noreferrer"><MapPin />{t.directions}<ArrowUpRight /></a></Button><div className="mt-9 border-t border-border pt-6"><p className="eyebrow">{t.appointment}</p><p className="mt-3 text-sm text-secondary-foreground">{t.appointmentText}</p><p className="mt-2 text-xs text-muted-foreground">{t.hours}</p></div></div>
             </div>
+            <div className="mt-16 flex flex-col items-center justify-between gap-8 md:flex-row">
+              <a href="#top" aria-label="Coiffeur GLANZ"><img src={logoFooter.url} alt="Coiffeur GLANZ St. Moritz" width={1731} height={439} className="h-14 w-auto md:h-16" loading="lazy" /></a>
+              <Button asChild variant="ghost" className="text-muted-foreground"><a href="#top">{t.top}<ArrowUpRight /></a></Button>
+            </div>
           </div>
         </section>
       </main>
-      <footer className="site-footer"><div className="page-width py-12"><div className="flex flex-col items-center justify-between gap-8 md:flex-row"><a href="#top" aria-label="Coiffeur GLANZ"><img src={logoFooter.url} alt="Coiffeur GLANZ St. Moritz" width={1731} height={439} className="h-14 w-auto md:h-16" loading="lazy" /></a><p className="font-display text-xl text-muted-foreground">{t.footer}</p><Button asChild variant="ghost" className="text-muted-foreground"><a href="#top">{t.top}<ArrowUpRight /></a></Button></div><div className="mt-8 border-t border-border pt-6 text-center text-xs text-muted-foreground md:text-left">© 2026 Coiffeur GLANZ · St. Moritz</div></div></footer>
+      <footer className="site-footer"><div className="page-width py-6 text-center text-xs text-muted-foreground md:text-left">© 2026 Coiffeur GLANZ · St. Moritz</div></footer>
     </div>
   );
 }
