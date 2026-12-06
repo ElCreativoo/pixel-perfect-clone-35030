@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
 
 const copy = {
   de: {
-    nav: ["Über uns", "Leistungen", "Signature Hair", "Kontakt"], booking: "Termin anfragen", location: "HERRENCOIFFEUR IM HERZEN DES ENGADINS",
+    nav: ["Salon", "Leistungen"], navBooking: "Termin buchen", booking: "Termin anfragen", location: "HERRENCOIFFEUR IM HERZEN DES ENGADINS",
     title: "Coiffeur GLANZ", subtitle: "Der Auftritt in", italic: "seiner besten Form.",
     intro: "Exklusive Haarkunst für den Herrn: präzise Schnitte, gepflegte Bärte und zeitlose Eleganz im Herzen von St. Moritz.", discover: "Leistungen entdecken", scroll: "ENTDECKEN",
     ribbon: ["Nur für Herren", "Präzise Schnitte", "Alpine Luxury"],
@@ -43,7 +43,7 @@ const copy = {
     contactLabel: "WIR FREUEN UNS AUF SIE", contactTitle: "Ihr nächster", contactItalic: "Glanzmoment.", contactText: "Ein neuer Look beginnt mit einem persönlichen Gespräch. Besuchen Sie uns in St. Moritz – exklusiv für Herren.", address: "UNSER STANDORT", directions: "Route planen", appointment: "TERMINE", appointmentText: "Persönliche Terminanfragen direkt im Salon.", hours: "Öffnungszeiten werden in Kürze ergänzt.", contactFilmLabel: "GLANZ MOMENTE", contactFilmTitle: "Der letzte Schliff.", contactFilmCaption: "Sitz · Stil · Auftritt", footer: "Haarkunst. Klasse. St. Moritz.", top: "Nach oben",
   },
   en: {
-    nav: ["About us", "Services", "Signature Hair", "Contact"], booking: "Appointment enquiry", location: "MEN'S HAIRDRESSER IN THE HEART OF THE ENGADIN",
+    nav: ["Salon", "Services"], navBooking: "Book an appointment", booking: "Appointment enquiry", location: "MEN'S HAIRDRESSER IN THE HEART OF THE ENGADIN",
     title: "Coiffeur GLANZ", subtitle: "Presence in its", italic: "finest form.",
     intro: "Exclusive hair artistry for men: precision cuts, groomed beards and timeless elegance in the heart of St. Moritz.", discover: "Explore services", scroll: "DISCOVER",
     ribbon: ["Exclusively for men", "Precision cuts", "Alpine Luxury"],
@@ -61,7 +61,7 @@ const copy = {
     contactLabel: "WE LOOK FORWARD TO WELCOMING YOU", contactTitle: "Your next", contactItalic: "moment to shine.", contactText: "A new look starts with a personal conversation. Visit us in St. Moritz – exclusively for men.", address: "OUR LOCATION", directions: "Get directions", appointment: "APPOINTMENTS", appointmentText: "Enquire about an appointment in person at the salon.", hours: "Opening hours will be added shortly.", contactFilmLabel: "GLANZ MOMENTS", contactFilmTitle: "The final touch.", contactFilmCaption: "Fit · Style · Presence", footer: "Hair artistry. Class. St. Moritz.", top: "Back to top",
   },
 };
-const links = ["#about", "#services", "#gallery", "#contact"];
+const links = ["#about", "#services"];
 const icons = [Scissors, Droplets, Sparkles];
 
 function Index() {
@@ -89,17 +89,17 @@ function Index() {
           </nav>
           <div className="flex items-center gap-3 md:gap-5">
             <div className="flex items-center gap-1" aria-label="Sprache">
-              <Button size="sm" variant="ghost" aria-pressed={language === "de"} onClick={() => setLanguage("de")} className={language === "de" ? "text-primary" : "text-muted-foreground"}>DE</Button>
+              <Button size="sm" variant="ghost" aria-pressed={language === "de"} onClick={() => setLanguage("de")} className={language === "de" ? "text-foreground" : "text-muted-foreground"}>DE</Button>
               <span className="text-border">/</span>
-              <Button size="sm" variant="ghost" aria-pressed={language === "en"} onClick={() => setLanguage("en")} className={language === "en" ? "text-primary" : "text-muted-foreground"}>EN</Button>
+              <Button size="sm" variant="ghost" aria-pressed={language === "en"} onClick={() => setLanguage("en")} className={language === "en" ? "text-foreground" : "text-muted-foreground"}>EN</Button>
             </div>
-            <Button asChild className="hidden h-11 rounded-none px-5 md:inline-flex"><a href="#contact">{t.booking}<ArrowUpRight /></a></Button>
+            <Button asChild className="hidden h-11 rounded-none px-5 md:inline-flex"><a href="#contact">{t.navBooking}<ArrowUpRight /></a></Button>
             <Button variant="ghost" size="icon" className="lg:hidden" aria-label={menuOpen ? "Menü schliessen" : "Menü öffnen"} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
           </div>
         </div>
         {menuOpen && <nav id="mobile-menu" aria-label="Mobile Navigation" className="border-t border-border bg-background px-6 py-6 lg:hidden">
           {links.map((href, i) => <a key={href} href={href} onClick={closeMenu} className="block border-b border-border py-4 text-foreground">{t.nav[i]}</a>)}
-          <Button asChild className="mt-5 h-12 w-full rounded-none"><a href="#contact" onClick={closeMenu}>{t.booking}<ArrowUpRight /></a></Button>
+          <Button asChild className="mt-5 h-12 w-full rounded-none"><a href="#contact" onClick={closeMenu}>{t.navBooking}<ArrowUpRight /></a></Button>
         </nav>}
       </header>
       <main>

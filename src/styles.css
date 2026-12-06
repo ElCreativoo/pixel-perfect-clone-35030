@@ -24,6 +24,11 @@
   --border: oklch(0.34 0.017 81 / 0.6);
   --input: var(--border);
   --ring: var(--primary);
+  --navigation-background: oklch(0.9477862855 0.0119569886 79.78384372); /* #F2EDE5 */
+  --navigation-foreground: oklch(0.25 0.009 75);
+  --navigation-muted: oklch(0.47 0.015 75);
+  --navigation-border: oklch(0.82 0.018 78);
+  --navigation-accent: oklch(0.89 0.02 78);
   --hero-shade: linear-gradient(90deg, oklch(0.11 0.004 75 / 0.9), oklch(0.11 0.004 75 / 0.52) 36%, transparent 65%);
   --hero-mobile-shade: linear-gradient(180deg, transparent 8%, oklch(0.11 0.004 75 / 0.22) 30%, oklch(0.11 0.004 75 / 0.92) 53%, var(--background) 100%);
 }
@@ -62,9 +67,9 @@
   ::selection { background: var(--primary); color: var(--primary-foreground); }
 }
 .page-width { width: min(1200px, calc(100% - 96px)); margin-inline: auto; }
-.site-header { position: sticky; top: 0; z-index: 50; background: var(--background); border-bottom: 1px solid var(--border); }
-.nav-link { font-size: 12px; color: var(--secondary-foreground); }
-.nav-link:hover { color: var(--primary); }
+.site-header { --background: var(--navigation-background); --foreground: var(--navigation-foreground); --muted-foreground: var(--navigation-muted); --border: var(--navigation-border); --primary: var(--navigation-foreground); --primary-foreground: var(--navigation-background); --accent: var(--navigation-accent); --accent-foreground: var(--navigation-foreground); --ring: var(--navigation-foreground); position: sticky; top: 0; z-index: 50; background: var(--background); color: var(--foreground); border-bottom: 1px solid var(--border); }
+.nav-link { font-size: 13px; color: var(--foreground); }
+.nav-link:hover { color: var(--muted-foreground); }
 .glanz-hero { position: relative; min-height: min(720px, calc(100svh - 160px)); display: flex; align-items: center; overflow: hidden; }
 .hero-image { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: center 38%; animation: hero-focus 1400ms ease-out both; }
 .hero-shade { position: absolute; inset: 0; background: var(--hero-shade); }
