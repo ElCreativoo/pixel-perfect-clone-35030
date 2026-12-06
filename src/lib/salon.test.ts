@@ -9,6 +9,12 @@ describe("salon identity", () => {
   it("uses the salon address provided by the owner", () => {
     expect(salon.street).toBe("Via dal Bagen 52");
     expect(salon.city).toBe("St. Moritz");
-    expect(new URL(salon.mapsUrl).searchParams.get("query")).toBe("Via dal Bagen 52, St. Moritz");
+  });
+  it("opens Google Maps directions to the salon rather than an embedded map", () => {
+    const url = new URL(salon.mapsUrl);
+    expect(url.origin).toBe("https://www.google.com");
+    expect(url.pathname).toBe("/maps/dir/");
+    expect(url.searchParams.get("api")).toBe("1");
+    expect(url.searchParams.get("destination")).toBe("Via dal Bagen 52, St. Moritz, Schweiz");
   });
 });
