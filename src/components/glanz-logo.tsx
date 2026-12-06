@@ -52,8 +52,8 @@ export function GlanzLogo({ className, title = "Coiffeur GLANZ St. Moritz" }: Gl
         fontFamily="var(--font-sans)"
         fontSize="13"
         fontWeight="600"
-        fill="currentColor"
-        style={{ fontFamily: "var(--font-sans)", opacity: 0.82 }}
+        fill={`url(#${gold})`}
+        style={{ fontFamily: "var(--font-sans)" }}
       >
         COIFFEUR
       </text>
@@ -65,7 +65,7 @@ export function GlanzLogo({ className, title = "Coiffeur GLANZ St. Moritz" }: Gl
         fontFamily="var(--font-display)"
         fontSize="46"
         fontWeight="500"
-        fill="currentColor"
+        fill={`url(#${gold})`}
         style={{ fontFamily: "var(--font-display)" }}
       >
         GLANZ
