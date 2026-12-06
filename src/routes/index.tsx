@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, ArrowRight, MapPin, Phone, Menu, X, Scissors, Sparkles, Droplets } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { salon } from "@/lib/salon";
+import { salon, salonOpeningHours } from "@/lib/salon";
 import { salonPrices } from "@/lib/salon-prices";
 import logoNavigation from "@/assets/glanz-logo-anthracite.webp.asset.json";
 import logoFooter from "@/assets/glanz-logo-gold.webp.asset.json";
@@ -39,7 +39,7 @@ const copy = {
       { title: "Bart & Pflege", description: "Vom sauberen Konturschnitt bis zum gepflegten Vollbart – abgestimmt auf Ihren Typ und Ihren Alltag.", detail: "Klare Kanten. Natürlicher Glanz." },
       { title: "Farbe & Beratung", description: "Dezente Grau-Abdeckung, gesunde Haarfarben und auf Ihr Haar abgestimmte Pflege für ein rundum gutes Gefühl.", detail: "Persönlich. Achtsam. Bis ins Detail." },
     ],
-    contactLabel: "WIR FREUEN UNS AUF SIE", contactTitle: "Ihr nächster", contactItalic: "Glanzmoment.", contactText: "Ein neuer Look beginnt mit einem persönlichen Gespräch. Besuchen Sie uns in St. Moritz – exklusiv für Herren.", address: "UNSER STANDORT", directions: "Route planen", appointment: "TERMINE", appointmentText: "Persönliche Terminanfragen direkt im Salon.", hours: "Öffnungszeiten werden in Kürze ergänzt.", contactFilmLabel: "GLANZ MOMENTE", contactFilmTitle: "Der letzte Schliff.", contactFilmCaption: "Sitz · Stil · Auftritt", footer: "Haarkunst. Klasse. St. Moritz.", top: "Nach oben",
+    contactLabel: "WIR FREUEN UNS AUF SIE", contactTitle: "Ihr nächster", contactItalic: "Glanzmoment.", contactText: "Ein neuer Look beginnt mit einem persönlichen Gespräch. Besuchen Sie uns in St. Moritz – exklusiv für Herren.", address: "UNSER STANDORT", directions: "Route planen", appointment: "TERMINE", appointmentText: "Persönliche Terminanfragen direkt im Salon.", hours: "Öffnungszeiten", closed: "Geschlossen", contactFilmLabel: "GLANZ MOMENTE", contactFilmTitle: "Der letzte Schliff.", contactFilmCaption: "Sitz · Stil · Auftritt", footer: "Haarkunst. Klasse. St. Moritz.", top: "Nach oben",
   },
   en: {
     nav: ["About us", "Services", "Contact"], navBooking: "Book an appointment", booking: "Appointment enquiry", location: "MEN'S HAIRDRESSER IN THE HEART OF THE ENGADIN",
@@ -56,7 +56,7 @@ const copy = {
       { title: "Beard & Care", description: "From a crisp contour trim to a well-kept full beard – tailored to your type and your everyday.", detail: "Sharp lines. Natural shine." },
       { title: "Colour & Consultation", description: "Subtle grey coverage, healthy colour and care tailored to your hair for a wonderful feeling.", detail: "Personal. Mindful. Every detail." },
     ],
-    contactLabel: "WE LOOK FORWARD TO WELCOMING YOU", contactTitle: "Your next", contactItalic: "moment to shine.", contactText: "A new look starts with a personal conversation. Visit us in St. Moritz – exclusively for men.", address: "OUR LOCATION", directions: "Get directions", appointment: "APPOINTMENTS", appointmentText: "Enquire about an appointment in person at the salon.", hours: "Opening hours will be added shortly.", contactFilmLabel: "GLANZ MOMENTS", contactFilmTitle: "The final touch.", contactFilmCaption: "Fit · Style · Presence", footer: "Hair artistry. Class. St. Moritz.", top: "Back to top",
+    contactLabel: "WE LOOK FORWARD TO WELCOMING YOU", contactTitle: "Your next", contactItalic: "moment to shine.", contactText: "A new look starts with a personal conversation. Visit us in St. Moritz – exclusively for men.", address: "OUR LOCATION", directions: "Get directions", appointment: "APPOINTMENTS", appointmentText: "Enquire about an appointment in person at the salon.", hours: "Opening hours", closed: "Closed", contactFilmLabel: "GLANZ MOMENTS", contactFilmTitle: "The final touch.", contactFilmCaption: "Fit · Style · Presence", footer: "Hair artistry. Class. St. Moritz.", top: "Back to top",
   },
 };
 const links = ["#about", "#services", "#contact"];
@@ -152,7 +152,7 @@ function Index() {
           <div className="page-width reveal">
             <div className="grid gap-12 md:grid-cols-2 md:gap-20">
             <div><p className="eyebrow">{t.contactLabel}</p><h2 className="section-title mt-5">{t.contactTitle}<br /><em>{t.contactItalic}</em></h2><p className="mt-6 max-w-sm text-sm leading-7 text-muted-foreground">{t.contactText}</p></div>
-            <div className="md:pt-3"><p className="eyebrow">{t.address}</p><address className="mt-5 font-display text-2xl not-italic">Coiffeur GLANZ<br />{salon.street}<br />{salon.city}, Schweiz</address><Button asChild variant="outline" className="mt-6 h-12 rounded-none border-primary/40 bg-transparent px-6"><a href={salon.mapsUrl} target="_blank" rel="noreferrer"><MapPin />{t.directions}<ArrowUpRight /></a></Button><div className="mt-9 border-t border-border pt-6"><p className="eyebrow">{t.appointment}</p><p className="mt-3 text-sm text-secondary-foreground">{language === "de" ? "Terminanfragen telefonisch oder direkt im Salon." : "Appointment enquiries by phone or in person at the salon."}</p><Button asChild variant="outline" className="mt-5 h-12 rounded-none border-primary/40 bg-transparent px-6"><a href={salon.phoneUrl}><Phone />{salon.phone}<ArrowUpRight /></a></Button><p className="mt-4 text-xs text-muted-foreground">{t.hours}</p></div></div>
+            <div className="md:pt-3"><p className="eyebrow">{t.address}</p><address className="mt-5 font-display text-2xl not-italic">Coiffeur GLANZ<br />{salon.street}<br />{salon.city}, Schweiz</address><Button asChild variant="outline" className="mt-6 h-12 rounded-none border-primary/40 bg-transparent px-6"><a href={salon.mapsUrl} target="_blank" rel="noreferrer"><MapPin />{t.directions}<ArrowUpRight /></a></Button><div className="mt-9 border-t border-border pt-6"><p className="eyebrow">{t.appointment}</p><p className="mt-3 text-sm text-secondary-foreground">{language === "de" ? "Terminanfragen telefonisch oder direkt im Salon." : "Appointment enquiries by phone or in person at the salon."}</p><Button asChild variant="outline" className="mt-5 h-12 rounded-none border-primary/40 bg-transparent px-6"><a href={salon.phoneUrl}><Phone />{salon.phone}<ArrowUpRight /></a></Button></div><div className="mt-9 border-t border-border pt-6"><p className="eyebrow">{t.hours}</p><dl className="mt-5">{salonOpeningHours.map(row => <div key={row.de} className="flex items-baseline justify-between gap-6 border-b border-border py-2.5 last:border-b-0"><dt className="text-sm text-secondary-foreground">{row[language]}</dt><dd className="shrink-0 text-sm tabular-nums text-foreground">{row.closed ? t.closed : row.time}</dd></div>)}</dl></div></div>
             </div>
             <div className="mt-16 flex flex-col items-center justify-between gap-8 md:flex-row">
               <a href="#top" aria-label="Coiffeur GLANZ"><img src={logoFooter.url} alt="Coiffeur GLANZ St. Moritz" width={1731} height={439} className="h-14 w-auto md:h-16" loading="lazy" /></a>
