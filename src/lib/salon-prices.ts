@@ -10,3 +10,12 @@ export const salonPrices = [
   { id: "beard-colour", de: "Bartfarbe", en: "Beard colour", chf: 20 },
   { id: "wash-brushing", de: "Waschen & Brushing", en: "Wash & brushing", chf: 17 },
 ] as const;
+
+export const salonPriceGroups = [
+  { id: "haircuts", de: "Haarschnitte", en: "Haircuts", serviceIds: ["haircut", "youth", "children"] },
+  { id: "beard-care", de: "Bart & Pflege", en: "Beard & care", serviceIds: ["beard"] },
+  { id: "colour", de: "Farbe", en: "Colour", serviceIds: ["hair-colour", "beard-colour"] },
+  { id: "extras", de: "Zusatzleistungen", en: "Additional services", serviceIds: ["eyebrows", "wax", "wash-brushing"] },
+] as const;
+
+export const featuredSalonPrice = salonPrices.find(service => service.id === "hair-beard");

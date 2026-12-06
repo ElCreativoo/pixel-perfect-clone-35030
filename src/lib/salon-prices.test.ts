@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { salonPrices } from "./salon-prices";
+import { salonPrices, salonPriceGroups, featuredSalonPrice } from "./salon-prices";
 
 describe("owner-provided prices in CHF", () => {
   it.each([
@@ -25,5 +25,24 @@ describe("owner-provided prices in CHF", () => {
   it("sets the children's age limit to 10", () => {
     const service = salonPrices.find(service => service.id === "children");
     expect(service && "maxAge" in service ? service.maxAge : null).toBe(10);
+  });
+
+  it("features the haircut and beard combination at CHF 65", () => {
+    expect(featuredSalonPrice?.id).toBe("hair-beard");
+    expect(featuredSalonPrice?.chf).toBe(65);
+  });
+
+  it.each([
+    ["haircuts", ["haircut", "youth", "children"]],
+    ["beard-care", ["beard"]],
+    ["colour", ["hair-colour", "beard-colour"]],
+    ["extras", ["eyebrows", "wax", "wash-brushing"]],
+  ])("groups services under %s", (id, ids) => {
+    expect(salonPriceGroups.find(group => group.id === id)?.serviceIds).toEqual(ids);
+  });
+
+  it("lists every service exactly once across the offer and categories", () => {
+    const ids = [...salonPriceGroups.flatMap(group => [...group.serviceIds]), featuredSalonPrice?.id];
+    expect(ids.sort()).toEqual(salonPrices.map(service => service.id).sort());
   });
 });

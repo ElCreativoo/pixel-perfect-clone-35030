@@ -1,9 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, ArrowRight, MapPin, Phone, Menu, X, Scissors, Sparkles, Droplets } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { salon, salonOpeningHours } from "@/lib/salon";
-import { salonPrices } from "@/lib/salon-prices";
+import { salonPrices, salonPriceGroups, featuredSalonPrice } from "@/lib/salon-prices";
 import logoNavigation from "@/assets/glanz-logo-anthracite.webp.asset.json";
 import logoFooter from "@/assets/glanz-logo-gold.webp.asset.json";
 import hero from "@/assets/glanz-barber-craft.jpg.asset.json";
@@ -28,8 +28,8 @@ const copy = {
     nav: ["Über uns", "Leistungen", "Kontakt"], navBooking: "Termin buchen", booking: "Termin anfragen", location: "HERRENCOIFFEUR IM HERZEN DES ENGADINS",
     title: "Coiffeur GLANZ", subtitle: "Der Auftritt in", italic: "seiner besten Form.",
     intro: "Exklusive Haarkunst für den Herrn: präzise Schnitte, gepflegte Bärte und zeitlose Eleganz im Herzen von St. Moritz.", discover: "Leistungen entdecken", scroll: "ENTDECKEN",
-    ribbon: ["Nur für Herren", "Präzise Schnitte", "Alpine Luxury"],
-    aboutLabel: "THE GLANZ EXPERIENCE", aboutTitle: "Ein Moment für Sie.", aboutItalic: "Ein Glanz, der bleibt.",
+    ribbon: ["Nur für Herren", "Präzise Schnitte", "Alpine Eleganz"],
+    aboutLabel: "DAS GLANZ ERLEBNIS", aboutTitle: "Ein Moment für Sie.", aboutItalic: "Ein Glanz, der bleibt.",
     about: "Wahre Klasse zeigt sich im Detail. Ein Schnitt, der zu Ihnen passt. Ein Bart, der gepflegt ist. Und das gute Gefühl, ganz bei sich anzukommen.",
     aboutMore: "Bei Coiffeur GLANZ sind Herren in besten Händen. Mit Feingefühl, handwerklicher Sorgfalt und einem Blick für das Besondere widmen wir uns Ihrem individuellen Look – ruhig, persönlich und mit Liebe zum Detail.",
     filmCaption: "Schnitt · Stil · Ritual", playFilm: "Film abspielen", pauseFilm: "Film pausieren",
@@ -114,7 +114,7 @@ function Index() {
               <Button asChild variant="outline" className="h-12 rounded-none border-foreground/30 bg-transparent px-6"><a href="#services">{t.discover}<ArrowRight /></a></Button>
             </div>
           </div>
-          <span className="hero-caption">ST. MORITZ · ENGADIN · SWITZERLAND</span>
+          <span className="hero-caption">ST. MORITZ · ENGADIN · {language === "de" ? "SCHWEIZ" : "SWITZERLAND"}</span>
         </section>
         <div className="brand-ribbon"><div className="page-width flex flex-wrap items-center justify-center gap-x-12 gap-y-4">{t.ribbon.map(item => <span key={item} className="flex items-center gap-3 text-xs uppercase"><Sparkles className="ribbon-icon size-3" />{item}</span>)}</div></div>
         <section id="about" className="section-space page-width reveal">
@@ -128,7 +128,7 @@ function Index() {
         </section>
         <section id="services" className="services-section section-space border-y border-border">
           <div className="page-width reveal">
-            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="eyebrow">{t.servicesLabel}</p><h2 className="section-title mt-5">{t.servicesTitle} <em>{t.servicesItalic}</em></h2></div><span className="font-display text-xl text-muted-foreground">L’art du cheveu.</span></div>
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="eyebrow">{t.servicesLabel}</p><h2 className="section-title mt-5">{t.servicesTitle} <em>{t.servicesItalic}</em></h2></div><span className="font-display text-xl text-muted-foreground">{language === "de" ? "Handwerk mit Klasse." : "Craftsmanship with class."}</span></div>
             <div className="mt-14 grid gap-8 md:grid-cols-3 md:gap-10">{t.services.map((service, i) => { const Icon = icons[i] ?? Scissors; return <article key={service.title} className="service-item"><div className="mb-9 flex items-center justify-between"><Icon className="service-icon size-7" strokeWidth={1} /><span className="font-display text-lg text-muted-foreground">0{i + 1}</span></div><h3 className="font-display text-3xl">{service.title}</h3><p className="mt-4 min-h-20 text-sm leading-7 text-muted-foreground">{service.description}</p><p className="service-detail mt-6 border-t border-border pt-5 text-xs">{service.detail}</p></article>; })}</div>
             <div className="mt-16 grid grid-cols-2 gap-3 md:gap-6">
               <img src={classicHaircuts.url} alt={language === "de" ? "Klassische Herrenfrisuren und präzise Übergänge" : "Classic men's haircuts and precision fades"} width={611} height={375} className="block aspect-[611/375] w-full object-cover" loading="lazy" decoding="async" />
@@ -139,12 +139,20 @@ function Index() {
                 <h3 id="prices-title" className="font-display text-4xl text-foreground">{language === "de" ? "Preisliste" : "Price list"}</h3>
                 <span className="eyebrow">CHF</span>
               </div>
-              <dl className="grid gap-x-16 md:grid-cols-2">
-                {salonPrices.map(service => <div key={service.id} className="flex items-baseline justify-between gap-6 border-b border-border py-5">
-                  <dt className="min-w-0 text-sm leading-6 text-foreground md:text-base">{service[language]}</dt>
-                  <dd className="shrink-0 font-display text-2xl tabular-nums text-foreground">{service.chf}.–</dd>
-                </div>)}
-              </dl>
+              {featuredSalonPrice && <div className="mb-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-y border-primary bg-secondary px-5 py-6 md:px-8">
+                <div><p className="eyebrow">{language === "de" ? "Unser Kombi-Angebot" : "Our combination offer"}</p><h4 className="mt-2 font-display text-3xl text-foreground">{featuredSalonPrice[language]}</h4></div>
+                <p className="shrink-0 font-display text-3xl tabular-nums text-foreground">CHF {featuredSalonPrice.chf}.–</p>
+              </div>}
+              <div className="grid items-start gap-x-16 gap-y-10 md:grid-cols-2">
+                {salonPriceGroups.map(group => <section key={group.id} aria-labelledby={`prices-${group.id}`}>
+                  <h4 id={`prices-${group.id}`} className="font-display text-3xl text-foreground">{group[language]}</h4>
+                  <dl className="mt-3">{group.serviceIds.map(id => {
+                    const service = salonPrices.find(item => item.id === id);
+                    if (!service) return null;
+                    return <div key={service.id} className="flex items-baseline justify-between gap-6 border-b border-border py-4"><dt className="min-w-0 text-sm leading-6 text-foreground md:text-base">{service[language]}</dt><dd className="shrink-0 font-display text-2xl tabular-nums text-foreground">{service.chf}.–</dd></div>;
+                  })}</dl>
+                </section>)}
+              </div>
             </div>
           </div>
         </section>
@@ -161,7 +169,7 @@ function Index() {
           </div>
         </section>
       </main>
-      <footer className="site-footer"><div className="page-width py-6 text-center text-xs text-muted-foreground md:text-left">© 2026 Coiffeur GLANZ · St. Moritz</div></footer>
+      <footer className="site-footer"><div className="page-width flex flex-col items-center justify-between gap-4 py-6 text-xs text-muted-foreground md:flex-row"><span>© 2026 Coiffeur GLANZ · St. Moritz</span><nav aria-label={language === "de" ? "Rechtliches" : "Legal"} className="flex flex-wrap justify-center gap-6"><Link to="/impressum">{language === "de" ? "Impressum" : "Legal notice"}</Link><Link to="/datenschutz">{language === "de" ? "Datenschutzerklärung" : "Privacy policy"}</Link></nav></div></footer>
     </div>
   );
 }

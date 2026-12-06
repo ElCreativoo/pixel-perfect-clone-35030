@@ -16,3 +16,7 @@
 - [x] Remove both remaining poster-wall cutaways from the actual playing film and verify the new file in the website player.
 - [x] Restore the film and remove only the ~1-second Johnny Cash poster shot (19.0–19.8 s).
 - [x] Remove the "00:55 · LOOP" duration label from the film caption.
+- [x] Group the price list and highlight the CHF 65 haircut-and-beard combination without changing prices.
+- [x] Make German copy consistent while preserving the English version.
+- [x] Add footer links and draft legal/privacy pages describing the actual website services.
+- [ ] Finalize legal pages before publication: waiting for the legal operator name, contact email, applicable business/register details, and confirmation of offline data handling and legal review.

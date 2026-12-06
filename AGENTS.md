@@ -12,3 +12,5 @@
 - Keep salon identity and location in the shared browser-safe salon module so contact links and address displays stay consistent.
 - Keep the GLANZ presentation on the index route with local German/English copy; no booking submission is enabled without verified salon contact details.
 - Keep bilingual service prices in a shared browser-safe module with numeric CHF amounts so both languages use the same verified prices.
+- Define price categories and the featured combination in the shared price module, referencing service IDs so amounts are never duplicated.
+- Use separate legal content routes with a shared presentation layout; keep incomplete legal pages marked as drafts and noindex until operator details and review are supplied.
