@@ -4,7 +4,7 @@ import { ArrowUpRight, ArrowRight, MapPin, Menu, X, Scissors, Sparkles, Droplets
 import { Button } from "@/components/ui/button";
 import { salon } from "@/lib/salon";
 import logo from "@/assets/coiffeur-glanz-logo.png.asset.json";
-import hero from "@/assets/glanz-salon-hero.jpg.asset.json";
+import hero from "@/assets/glanz-barber-craft.jpg.asset.json";
 import collage from "@/assets/glanz-hairstyle-collage.webp.asset.json";
 import { SalonFilm } from "@/components/salon-film";
 import contactFilm from "@/assets/glanz-contact-film.mp4.asset.json";
@@ -104,9 +104,9 @@ function Index() {
       </header>
       <main>
         <section className="glanz-hero">
-          <img src={hero.url} alt={language === "de" ? "Herrencoiffeur-Salon mit dunkler Holzwand, Naturstein, schwarzem Lederstuhl und Blick ins Engadin" : "Men's hair salon interior with dark oak paneling, natural stone, black leather barber chair and Engadin view"} className="hero-image" fetchPriority="high" />
+          <img src={hero.url} alt={language === "de" ? "Präzise Bartpflege mit der Schere – echte Fotografie des Herrenhandwerks" : "Precision beard trimming with scissors — authentic men's grooming photography"} className="hero-image" fetchPriority="high" />
           <div className="hero-shade" />
-          <div className="page-width relative z-10 w-full py-16 md:py-20">
+          <div className="page-width hero-copy relative z-10 w-full py-16 md:py-20">
             <p className="eyebrow mb-6">{t.location}</p>
             <h1 className="hero-brand">{t.title}<span className="mt-2 block font-sans text-sm font-normal uppercase text-primary">St. Moritz</span></h1>
             <h2 className="hero-headline mt-8">{t.subtitle}<br /><em>{t.italic}</em></h2>

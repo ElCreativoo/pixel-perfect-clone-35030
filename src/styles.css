@@ -24,8 +24,8 @@
   --border: oklch(0.34 0.017 81 / 0.6);
   --input: var(--border);
   --ring: var(--primary);
-  --hero-shade: linear-gradient(90deg, oklch(0.11 0.004 75 / 0.78), oklch(0.11 0.004 75 / 0.42) 40%, oklch(0.11 0.004 75 / 0.02) 72%);
-  --hero-mobile-shade: linear-gradient(90deg, oklch(0.11 0.004 75 / 0.93), oklch(0.11 0.004 75 / 0.58));
+  --hero-shade: linear-gradient(90deg, oklch(0.11 0.004 75 / 0.9), oklch(0.11 0.004 75 / 0.52) 36%, transparent 65%);
+  --hero-mobile-shade: linear-gradient(180deg, transparent 8%, oklch(0.11 0.004 75 / 0.22) 30%, oklch(0.11 0.004 75 / 0.92) 53%, var(--background) 100%);
 }
 @theme inline {
   --font-sans: "Manrope", sans-serif;
@@ -65,12 +65,16 @@
 .site-header { position: sticky; top: 0; z-index: 50; background: var(--background); border-bottom: 1px solid var(--border); }
 .nav-link { font-size: 12px; color: var(--secondary-foreground); }
 .nav-link:hover { color: var(--primary); }
-.glanz-hero { position: relative; min-height: 660px; display: flex; align-items: center; overflow: hidden; }
-.hero-image { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: center 55%; }
+.glanz-hero { position: relative; min-height: min(720px, calc(100svh - 160px)); display: flex; align-items: center; overflow: hidden; }
+.hero-image { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: center 38%; animation: hero-focus 1400ms ease-out both; }
 .hero-shade { position: absolute; inset: 0; background: var(--hero-shade); }
+.hero-copy { animation: glanz-enter 800ms 120ms ease both; }
+.hero-copy > .eyebrow { display: flex; align-items: center; gap: 16px; }
+.hero-copy > .eyebrow::before { content: ""; width: 36px; height: 1px; background: var(--primary); flex-shrink: 0; }
+@keyframes hero-focus { from { transform: scale(1.045); } to { transform: scale(1); } }
 .eyebrow { font-size: 10px; font-weight: 600; text-transform: uppercase; color: var(--primary); line-height: 1.8; }
-.hero-brand { font-family: var(--font-display); font-size: 44px; font-weight: 500; line-height: 1.05; }
-.hero-headline { font-family: var(--font-display); font-size: 64px; font-weight: 400; line-height: 1.05; }
+.hero-brand { font-family: var(--font-display); font-size: 82px; font-weight: 500; line-height: 1.05; }
+.hero-headline { font-family: var(--font-display); font-size: 54px; font-weight: 400; line-height: 1.05; }
 .hero-headline em, .section-title em { font-weight: 400; color: var(--primary); }
 .hero-caption { position: absolute; right: 48px; bottom: 25px; color: var(--secondary-foreground); font-size: 9px; }
 .brand-ribbon { padding-block: 25px; border-bottom: 1px solid var(--border); color: var(--secondary-foreground); }
@@ -96,17 +100,21 @@
 .contact-band { background: var(--secondary); }
 .reveal { animation: glanz-enter 650ms ease both; }
 @keyframes glanz-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-@media (min-width: 1600px) { .glanz-hero { min-height: 720px; } }
+@media (min-width: 768px) and (max-width: 1023px) { .hero-brand { font-size: 64px; } }
 @media (max-width: 767px) {
   .page-width { width: calc(100% - 40px); }
-  .glanz-hero { display: block; min-height: 0; }
-  .hero-image { position: static; inset: auto; width: 100%; height: auto; aspect-ratio: 4 / 5; object-position: 70% center; }
-  .hero-shade { display: none; }
-  .glanz-hero > .page-width { padding-block: 34px 40px; }
-  .hero-caption { position: static; display: block; padding: 0 20px 22px; text-align: right; font-size: 8px; }
-  .hero-brand { font-size: 36px; }
-  .hero-headline { font-size: 46px; }
-  .hero-caption { right: 20px; bottom: 18px; font-size: 8px; }
+  .glanz-hero { display: flex; align-items: flex-end; min-height: min(740px, calc(100svh - 136px)); }
+  .hero-image { position: absolute; height: 100%; object-position: 58% top; }
+  .hero-shade { display: block; background: var(--hero-mobile-shade); }
+  .glanz-hero > .page-width { padding-block: 250px 44px; }
+  .hero-brand { font-size: 48px; }
+  .hero-headline { font-size: 36px; margin-top: 20px; }
+  .hero-copy > .eyebrow { font-size: 8px; gap: 10px; margin-bottom: 16px; }
+  .hero-copy > .eyebrow::before { width: 20px; }
+  .hero-copy > p:not(.eyebrow) { font-size: 12px; line-height: 1.7; margin-top: 16px; }
+  .hero-copy > div { margin-top: 24px; gap: 10px; }
+  .hero-copy > div a { padding-inline: 14px; font-size: 11px; height: 42px; }
+  .hero-caption { right: 20px; bottom: 15px; font-size: 7px; }
   .section-space { padding-block: 64px; }
   .section-title { font-size: 38px; }
   .film-grid { grid-template-columns: 1fr; gap: 28px; }
