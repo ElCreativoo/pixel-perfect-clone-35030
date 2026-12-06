@@ -12,7 +12,6 @@ type SalonFilmProps = {
   src?: string;
   posterUrl?: string;
   loopEnd?: number;
-  durationLabel?: string;
 };
 
 export function SalonFilm({
@@ -23,7 +22,6 @@ export function SalonFilm({
   src = film.url,
   posterUrl = poster.url,
   loopEnd = SALON_FILM_LOOP_END,
-  durationLabel = "00:55 · LOOP",
 }: SalonFilmProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const userPausedRef = useRef(false);
@@ -111,7 +109,6 @@ export function SalonFilm({
       </div>
       <figcaption className="film-caption">
         <span>{caption}</span>
-        <span>{durationLabel}</span>
       </figcaption>
     </figure>
   );
