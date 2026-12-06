@@ -8,9 +8,6 @@ import logoFooter from "@/assets/glanz-logo-gold.webp.asset.json";
 import hero from "@/assets/glanz-barber-craft.jpg.asset.json";
 import collage from "@/assets/glanz-hairstyle-collage.webp.asset.json";
 import { SalonFilm } from "@/components/salon-film";
-import contactFilm from "@/assets/glanz-contact-film.mp4.asset.json";
-import contactPoster from "@/assets/glanz-contact-film-poster.jpg.asset.json";
-import { CONTACT_FILM_LOOP_END } from "@/lib/salon-film";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -151,10 +148,6 @@ function Index() {
             <div className="grid gap-12 md:grid-cols-2 md:gap-20">
             <div><p className="eyebrow">{t.contactLabel}</p><h2 className="section-title mt-5">{t.contactTitle}<br /><em>{t.contactItalic}</em></h2><p className="mt-6 max-w-sm text-sm leading-7 text-muted-foreground">{t.contactText}</p></div>
             <div className="md:pt-3"><p className="eyebrow">{t.address}</p><address className="mt-5 font-display text-2xl not-italic">Coiffeur GLANZ<br />{salon.street}<br />{salon.city}, Schweiz</address><Button asChild variant="outline" className="mt-6 h-12 rounded-none border-primary/40 bg-transparent px-6"><a href={salon.mapsUrl} target="_blank" rel="noreferrer"><MapPin />{t.directions}<ArrowUpRight /></a></Button><div className="mt-9 border-t border-border pt-6"><p className="eyebrow">{t.appointment}</p><p className="mt-3 text-sm text-secondary-foreground">{t.appointmentText}</p><p className="mt-2 text-xs text-muted-foreground">{t.hours}</p></div></div>
-            </div>
-            <div className="contact-film">
-              <p className="eyebrow mb-5">{t.contactFilmLabel}</p>
-              <SalonFilm src={contactFilm.url} posterUrl={contactPoster.url} loopEnd={CONTACT_FILM_LOOP_END} durationLabel="00:19 · LOOP" title={t.contactFilmTitle} caption={t.contactFilmCaption} playLabel={t.playFilm} pauseLabel={t.pauseFilm} />
             </div>
           </div>
         </section>
