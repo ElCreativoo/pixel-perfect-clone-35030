@@ -8,7 +8,7 @@ export function LegalLayout({ title, children }: { title: string; children: Reac
   return <>
     <header className="site-header">
       <div className="page-width flex h-24 items-center justify-between gap-4">
-        <Link to="/" aria-label="Coiffeur GLANZ – Startseite"><img src={logo.url} alt="Coiffeur GLANZ St. Moritz" width={1731} height={439} className="h-11 w-auto md:h-14" /></Link>
+        <Link to="/" aria-label="Coiffeur GLANZ – Startseite"><img src={logo.url} alt="Coiffeur GLANZ St. Moritz" width={1731} height={439} className="h-9 w-auto sm:h-11 md:h-14" /></Link>
         <Button asChild variant="ghost" size="icon"><Link to="/" aria-label="Zur Startseite" title="Zur Startseite"><ArrowLeft /></Link></Button>
       </div>
     </header>
