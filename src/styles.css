@@ -142,7 +142,8 @@
   .site-header .h-24 { height: 72px; }
   html { scroll-padding-top: 84px; }
   .hero-brand { line-height: 1; }
-  .hero-brand { font-size: 48px; }
+  .hero-brand { font-size: clamp(34px, 11vw, 48px); white-space: nowrap; }
+  .film-video { aspect-ratio: 4 / 3; }
   .hero-headline { font-size: 36px; margin-top: 20px; }
   .hero-copy > .eyebrow { font-size: 8px; gap: 10px; margin-bottom: 16px; }
   .hero-copy > .eyebrow::before { width: 20px; }
@@ -157,3 +158,5 @@
   .film-caption { font-size: 9px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+html, body { overflow-x: clip; }

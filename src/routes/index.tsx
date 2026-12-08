@@ -80,16 +80,16 @@ function Index() {
       <header className="site-header">
         <div className="page-width flex h-24 items-center justify-between gap-4">
           <a href="#top" onClick={closeMenu} aria-label="Coiffeur GLANZ – Startseite" className="shrink-0">
-            <img src={logoNavigation.url} alt="Coiffeur GLANZ St. Moritz" width={1731} height={439} className="h-11 w-auto md:h-14" />
+            <img src={logoNavigation.url} alt="Coiffeur GLANZ St. Moritz" width={1731} height={439} className="h-9 w-auto sm:h-11 md:h-14" />
           </a>
           <nav aria-label="Hauptnavigation" className="hidden items-center gap-7 lg:flex">
             {links.map((href, i) => <a key={href} href={href} className="nav-link">{t.nav[i]}</a>)}
           </nav>
-          <div className="flex items-center gap-3 md:gap-5">
-            <div className="flex items-center gap-1" aria-label="Sprache">
-              <Button size="sm" variant="ghost" aria-pressed={language === "de"} onClick={() => setLanguage("de")} className={language === "de" ? "text-foreground" : "text-muted-foreground"}>DE</Button>
+          <div className="flex shrink-0 items-center gap-1 sm:gap-3 md:gap-5">
+            <div className="flex items-center gap-0 sm:gap-1" aria-label="Sprache">
+              <Button size="sm" variant="ghost" aria-pressed={language === "de"} onClick={() => setLanguage("de")} className={"px-2 sm:px-3 " + (language === "de" ? "text-foreground" : "text-muted-foreground")}>DE</Button>
               <span className="text-border">/</span>
-              <Button size="sm" variant="ghost" aria-pressed={language === "en"} onClick={() => setLanguage("en")} className={language === "en" ? "text-foreground" : "text-muted-foreground"}>EN</Button>
+              <Button size="sm" variant="ghost" aria-pressed={language === "en"} onClick={() => setLanguage("en")} className={"px-2 sm:px-3 " + (language === "en" ? "text-foreground" : "text-muted-foreground")}>EN</Button>
             </div>
             <Button asChild className="hidden h-11 rounded-none px-5 md:inline-flex"><a href="#contact">{t.navBooking}<ArrowUpRight /></a></Button>
             <Button variant="ghost" size="icon" className="lg:hidden" aria-label={menuOpen ? "Menü schliessen" : "Menü öffnen"} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
@@ -120,7 +120,7 @@ function Index() {
         <section id="about" className="section-space page-width reveal">
           <div className="grid gap-10 md:grid-cols-2 md:gap-20">
             <div><p className="eyebrow">{t.aboutLabel}</p><h2 className="section-title mt-5">{t.aboutTitle}<br /><em>{t.aboutItalic}</em></h2><div className="mt-8 h-px w-16 bg-primary" /></div>
-            <div className="md:pt-10"><p className="font-display text-2xl leading-relaxed text-foreground">{t.about}</p><p className="mt-6 text-sm leading-7 text-muted-foreground">{t.aboutMore}</p></div>
+            <div className="md:pt-10"><p className="font-display text-xl leading-relaxed text-foreground md:text-2xl">{t.about}</p><p className="mt-6 text-sm leading-7 text-muted-foreground">{t.aboutMore}</p></div>
           </div>
           <div className="about-film mt-16">
             <SalonFilm title={t.aboutTitle} caption={t.filmCaption} playLabel={t.playFilm} pauseLabel={t.pauseFilm} />
@@ -130,7 +130,7 @@ function Index() {
           <div className="page-width reveal">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="eyebrow">{t.servicesLabel}</p><h2 className="section-title mt-5">{t.servicesTitle} <em>{t.servicesItalic}</em></h2></div><span className="font-display text-xl text-muted-foreground">{language === "de" ? "Handwerk mit Klasse." : "Craftsmanship with class."}</span></div>
             <div className="mt-14 grid gap-8 md:grid-cols-3 md:gap-10">{t.services.map((service, i) => { const Icon = icons[i] ?? Scissors; return <article key={service.title} className="service-item"><div className="mb-9 flex items-center justify-between"><Icon className="service-icon size-7" strokeWidth={1} /><span className="font-display text-lg text-muted-foreground">0{i + 1}</span></div><h3 className="font-display text-3xl">{service.title}</h3><p className="mt-4 min-h-20 text-sm leading-7 text-muted-foreground">{service.description}</p><p className="service-detail mt-6 border-t border-border pt-5 text-xs">{service.detail}</p></article>; })}</div>
-            <div className="mt-16 grid grid-cols-2 gap-3 md:gap-6">
+            <div className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
               <img src={classicHaircuts.url} alt={language === "de" ? "Klassische Herrenfrisuren und präzise Übergänge" : "Classic men's haircuts and precision fades"} width={611} height={375} className="block aspect-[611/375] w-full object-cover" decoding="async" />
               <img src={beardStyles.url} alt={language === "de" ? "Herrenfrisuren und gepflegte Bartstile" : "Men's hairstyles and groomed beard styles"} width={615} height={370} className="block aspect-[611/375] w-full object-cover" decoding="async" />
             </div>
