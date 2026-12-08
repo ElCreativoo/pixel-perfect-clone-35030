@@ -135,10 +135,13 @@
 @media (min-width: 768px) and (max-width: 1023px) { .hero-brand { font-size: 64px; } }
 @media (max-width: 767px) {
   .page-width { width: calc(100% - 40px); }
-  .glanz-hero { display: flex; align-items: flex-end; min-height: min(740px, calc(100svh - 136px)); }
-  .hero-image { position: absolute; height: 100%; object-position: 58% top; }
+  .glanz-hero { display: flex; align-items: flex-end; min-height: 0; }
+  .hero-image { position: absolute; height: 100%; object-position: 50% 20%; }
   .hero-shade { display: block; background: var(--hero-mobile-shade); }
-  .glanz-hero > .page-width { padding-block: 250px 44px; }
+  .glanz-hero > .page-width { padding-block: 190px 40px; }
+  .site-header .h-24 { height: 72px; }
+  html { scroll-padding-top: 84px; }
+  .hero-brand { line-height: 1; }
   .hero-brand { font-size: 48px; }
   .hero-headline { font-size: 36px; margin-top: 20px; }
   .hero-copy > .eyebrow { font-size: 8px; gap: 10px; margin-bottom: 16px; }

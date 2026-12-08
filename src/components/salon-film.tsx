@@ -49,6 +49,8 @@ export function SalonFilm({
     video.addEventListener("pause", syncPlayingState);
     document.addEventListener("visibilitychange", handleVisibility);
     window.addEventListener("pageshow", attemptPlay);
+    const firstTouch = () => attemptPlay();
+    window.addEventListener("touchstart", firstTouch, { once: true, passive: true });
 
     return () => {
       video.removeEventListener("loadeddata", attemptPlay);
@@ -57,6 +59,7 @@ export function SalonFilm({
       video.removeEventListener("pause", syncPlayingState);
       document.removeEventListener("visibilitychange", handleVisibility);
       window.removeEventListener("pageshow", attemptPlay);
+      window.removeEventListener("touchstart", firstTouch);
     };
   }, []);
 
